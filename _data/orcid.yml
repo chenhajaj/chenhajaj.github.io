@@ -1,10 +1,10 @@
 # Auto-updated by .github/scripts/orcid_sync.py from the public ORCID record.
 # Do not edit by hand; change the record on orcid.org instead.
 orcid: 0000-0001-9940-5654
-last_updated: '2026-10-26'
+last_updated: '2026-11-30'
 reviews:
 - venue: Computer Networks
-  count: 11
+  count: 12
   first: 2024
   last: 2026
 - venue: Computers & Security
@@ -57,4 +57,4 @@ employment:
   department: The Department of Industrial Engineering & Management
   start: null
   end: null
-reviews_total: 30
+reviews_total: 31
