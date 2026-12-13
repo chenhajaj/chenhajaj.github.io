@@ -5,16 +5,6 @@ permalink: /
 show_pub_year: true
 scripts: [paper-map]
 description: Chen Hajaj is an Associate Professor at Ariel University and head of the Adaptive AI Lab, which studies machine learning that holds up after deployment, from encrypted traffic and adversarial AI to clinical decision support.
-
-# Featured result on the home page. Edit these lines to swap it.
-featured:
-  venue: "Computer Networks, 2026"
-  title: "New traffic classes in seconds, without retraining"
-  text: "Classification by retrieval lets an encrypted-traffic model add new application classes without retraining, and flags out-of-distribution traffic in the same retrieval step."
-  explainer: "/insights/classification-by-retrieval/" # plain-language note; the main button goes here when set
-  url: "https://doi.org/10.1016/j.comnet.2026.112739"
-  label: "Paper (DOI)"
-  line: traffic # research line key from _data/research_lines.yml (sets the colour)
 ---
 
 {%- assign s = site.data.students -%}
@@ -58,8 +48,9 @@ featured:
         <div class="atlas-head-text">
           <h2>{{ r.refereed }} refereed journal and conference papers since {{ r.first_year }}</h2>
           <p>
-            {{ r.journals }} journal and {{ r.conferences }} conference papers, one pill each, coloured by main research line. Hollow pills are
-            workshop papers, abstracts, preprints and other non-refereed work. Hover or tap one to read it.
+            {{ r.journals }} journal and {{ r.conferences }} conference papers as solid pills, and {{ r.non_refereed }} workshop papers,
+            abstracts, preprints and other items as hollow pills: {{ r.papers }} in all, coloured by main research line. Hover or tap one
+            to read it.
           </p>
         </div>
         <dl class="atlas-stats">
@@ -84,7 +75,7 @@ featured:
       <div class="atlas-legend" role="group" aria-label="Highlight a research line">
         {%- for l in r.lines -%}
           <button type="button" class="legend-chip" data-line="{{ l.key }}" aria-pressed="false" style="--c: var(--line-{{ l.key }}-bright)">
-            <span class="chip-dot" aria-hidden="true"></span>{{ l.name }} <span class="chip-count">{{ l.primary }}</span>
+            <span class="chip-dot" aria-hidden="true"></span>{{ l.name }} <span class="chip-count">{{ l.count }}</span>
           </button>
         {%- endfor -%}
         {%- if r.other_count > 0 -%}
@@ -121,7 +112,10 @@ featured:
 <div class="wrap">
   {%- comment -%}
     Research first: the hero's map and legend introduce the six lines, and
-    the cards right under it say what each one is. News follows.
+    the cards right under it say what each one is. Then the lab's own recent
+    papers (with their explainers), a short news list and the lab. Funding,
+    partners and the career timeline live on the CV page; all explainers on
+    /insights/. Each paper shows up once or twice on this page, not three times.
   {%- endcomment %}
   <section class="band band-wide" aria-labelledby="research" id="research-lines">
     <div class="band-head">
@@ -139,57 +133,34 @@ featured:
     </div>
   </section>
 
+  <section class="band band-wide" aria-labelledby="ours">
+    <div class="band-head">
+      <div class="band-intro">
+        <h2 id="ours">From our lab</h2>
+        <p>
+          Recent papers led by Chen or a lab student, most with a
+          <a href="{{ '/insights/' | relative_url }}">plain-language explainer</a>.
+        </p>
+      </div>
+      <p><a href="{{ '/publications/' | relative_url }}">All publications</a></p>
+    </div>
+    <div class="band-body">
+      {% include showcase.liquid %}
+    </div>
+  </section>
+
   <section class="band" aria-labelledby="now">
     <div class="band-head">
       <h2 id="now">Now</h2>
       <p><a href="{{ '/news/' | relative_url }}">All news</a></p>
     </div>
     <div class="band-body">
-      <article class="feature" style="--c: var(--line-{{ page.featured.line | default: 'other' }})">
-        <p class="meta">New paper in {{ page.featured.venue }}</p>
-        <h3>{{ page.featured.title }}</h3>
-        <p>{{ page.featured.text }}</p>
-        <div class="feature-actions">
-          {%- if page.featured.explainer %}
-            <a class="button" href="{{ page.featured.explainer | relative_url }}">Read the explainer</a>
-            <a class="feature-link" href="{{ page.featured.url }}">{{ page.featured.label }}</a>
-          {%- else %}
-            <a class="button" href="{{ page.featured.url }}">{{ page.featured.label }}</a>
-          {%- endif %}
-        </div>
-      </article>
       <ol class="news-list">
         {%- assign sorted_news = site.news | sort: 'date' | reverse -%}
-        {%- for item in sorted_news limit: 5 -%}
+        {%- for item in sorted_news limit: 4 -%}
           {% include news_card.liquid item=item %}
         {%- endfor -%}
       </ol>
-    </div>
-  </section>
-
-  <section class="band band-wide" aria-labelledby="explainers">
-    <div class="band-head">
-      <div class="band-intro">
-        <h2 id="explainers">In plain words</h2>
-        <p>Short explainers of what our papers mean in practice, each with one figure.</p>
-      </div>
-      <p><a href="{{ '/insights/' | relative_url }}">All {{ site.data.research.explainers.size }} explainers</a></p>
-    </div>
-    <div class="band-body">
-      {% include explainer_cards.liquid limit=3 %}
-    </div>
-  </section>
-
-  <section class="band band-wide" aria-labelledby="ours">
-    <div class="band-head">
-      <div class="band-intro">
-        <h2 id="ours">From our lab</h2>
-        <p>Recent papers led by Chen or a lab student.</p>
-      </div>
-      <p><a href="{{ '/publications/' | relative_url }}">All publications</a></p>
-    </div>
-    <div class="band-body">
-      {% include showcase.liquid %}
     </div>
   </section>
 
@@ -222,28 +193,4 @@ featured:
     </div>
   </section>
 
-  <section class="band" aria-labelledby="funding">
-    <div class="band-head">
-      <h2 id="funding">Funding and partners</h2>
-      <p>Competitive grants as PI or co-PI.</p>
-    </div>
-    <div class="band-body">
-      {% include grants_table.liquid %}
-      {% include partners.liquid %}
-    </div>
-  </section>
-
-  <section class="band" aria-labelledby="path">
-    <div class="band-head">
-      <h2 id="path">Background</h2>
-      <p><a href="{{ '/cv/' | relative_url }}">Full CV</a></p>
-    </div>
-    <div class="band-body">
-      {% include career.liquid %}
-      <p class="career-note">
-        PhD at Bar-Ilan with Prof. David Sarne and Prof. Avinatan Hassidim on mechanisms for online markets; postdoc at
-        Vanderbilt with Prof. Yevgeniy Vorobeychik on adversarial machine learning and crowdsourcing for medical data.
-      </p>
-    </div>
-  </section>
 </div>

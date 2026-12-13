@@ -66,6 +66,19 @@
     return p.line;
   }
 
+  // A paper belongs to every research line it is tagged with, so a line's
+  // highlight lights the same papers that its count, card and filter show
+  // (a paper in two lines lights for both, in its main line's colour).
+  function inLine(p, key) {
+    if (key === "other") return p.line === "other";
+    return (p.lines || [p.line]).indexOf(key) !== -1;
+  }
+
+  function inCategory(p, lens, cat) {
+    if (lens === "line") return inLine(p, cat);
+    return category(p, lens) === cat;
+  }
+
   function roundRect(ctx, x, y, w, h, r) {
     ctx.beginPath();
     ctx.moveTo(x + r, y);
@@ -226,9 +239,9 @@
 
     function lit(sq) {
       var line = previewLine || focusLine;
-      if (line && sq.p.line !== line) return false;
+      if (line && !inLine(sq.p, line)) return false;
       var cat = previewCat || focusCat;
-      if (cat && category(sq.p, lens) !== cat) return false;
+      if (cat && !inCategory(sq.p, lens, cat)) return false;
       if (visible && !visible[sq.p.key]) return false;
       return true;
     }

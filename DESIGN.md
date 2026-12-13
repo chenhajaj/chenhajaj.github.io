@@ -63,7 +63,8 @@ under `prefers-reduced-motion` (the `motion-ok` class on `<html>` gates it).
   - scroll timeline on Background and CV entries: the rail fills and dots
     light as entries pass;
   - border beam round the featured result, twice on arrival (under five
-    seconds) and while hovered.
+    seconds) and while hovered. (The home page's featured card was removed
+    in December 2026; the effect stays in `_effects.scss` for reuse.)
 - Apart from the venue strip, which has a pause button, nothing moves on a
   timer for more than five seconds (WCAG 2.2.2).
 - More from 21st.dev (October 2026): floating pill header on scroll (desktop),
@@ -130,7 +131,7 @@ built from the same data (`_sass/signal/_visual.scss`), never decoration:
   from `research-data.rb`. Highlights, filters and lens changes crossfade over
   about 200 ms; tooltips fade in over 140 ms (instant under reduced motion).
 - **Career**: timeline of institution bands and milestones from
-  `_data/career.yml` (home Background and CV). Vertical list on phones.
+  `_data/career.yml` (CV; the home page dropped its Background section in December 2026). Vertical list on phones.
 - **CV**: stat tiles, reviewing bar chart (ORCID data), award cards.
 - **Selected papers** (home) and **research notes** show their line's
   picture; **courses**, **repositories** and **contact routes** are icon cards.
@@ -138,6 +139,24 @@ built from the same data (`_sass/signal/_visual.scss`), never decoration:
 Cards are now used for these grouped items too (not only click-throughs),
 always flat: a 5% line-colour wash, a hairline ring, 14px radius, no shadows
 and no side stripes.
+
+## Home page order and paper counts (December 2026)
+
+The home page keeps to six blocks: the hero and paper map, the venue strip,
+Research, From our lab, Now (the four newest news items, no featured card)
+and The lab with the join card. Funding, partners and the career timeline
+live on the CV; explainers on /insights/. A paper should show up on the home
+page at most twice (news and From our lab), not three times.
+
+One count per research line everywhere: the number of papers tagged with
+that line (`count` in `research-data.rb`). The research cards, research
+pages, the Publications filter and both map legends all show it, and a
+legend chip lights every paper in that line, including papers whose main
+line (their colour) is another one. So line counts add up to more than the
+total, and the map captions say so. The hero caption spells out its sum:
+journal + conference papers (solid) plus non-refereed items (hollow) = all
+papers. `primary` (papers whose main line it is) still exists in the data
+but is not shown.
 
 ## Venue tags on publications
 
@@ -159,6 +178,10 @@ paper to graduation" chart to be dropped. Under 640px the research cards
 become compact rows (88px thumbnail, title, one line of description, paper
 count), so the section fits about one phone screen. Styles in
 `_sass/signal/_covers.scss`.
+
+December 2026: line drawings in the explainer-cover style were tried for
+the six research images and dropped; Chen prefers the realistic
+illustrations, so keep those.
 
 ## Explainer figures (October 2026)
 
@@ -189,8 +212,9 @@ dark mode, carry a text alternative, and use only facts from the papers:
   scored for Chen first author, student first author, small team, venue
   tier, having an explainer and recency, at most two per research line. A bib
   entry can opt in or out with `showcase = {true}` / `{false}`.
-- **In plain words**: the newest explainer from each of three research lines,
-  linking to all explainers. Research pages list their line's explainers,
+- **Explainers**: the home page no longer has its own "In plain words"
+  section (December 2026); "From our lab" links each paper's explainer and
+  /insights/ lists them all. Research pages list their line's explainers,
   and Publications shows an "Explainer" link on the papers an explainer
   covers (`line:` and `papers:` in each explainer's front matter).
 
@@ -207,7 +231,8 @@ dropping a new 16:9 image at the same path.
 
 ## Funders, partners and lab life (October 2026)
 
-The home page's "Funding and partners" section lists funders and partners by
+The CV's "Research grants" section (moved from the home page in December
+2026) lists funders and partners by
 name (`_data/partners.yml`; no logos, no amounts). The Lab page's "Lab life"
 cards come from `_data/lab_life.yml`: real events only, newest first, an icon
 tile per card instead of photos (not every student has one).
@@ -217,8 +242,7 @@ tile per card instead of photos (not every student has one).
 Each research line has one colour, set in `_data/research_lines.yml` (light
 and dark values) and exposed as `--line-<key>` CSS variables by
 `_includes/line_colors.liquid`. The same colour marks the line everywhere: map
-squares, legend chips, research cards, the
-featured paper and the open PhD/MSc topics. Use these colours for marks and
+squares, legend chips, research cards and the open PhD/MSc topics. Use these colours for marks and
 fills, not for small text.
 
 ## Colour
@@ -282,7 +306,6 @@ Dark mode follows the system unless the visitor picks a theme with the toggle
 | News                     | `_news/*.md`                                                                                                                                                                                           |
 | Research notes           | `_pages/note-*.md` with `layout: note`                                                                                                                                                                 |
 | CV entries, teaching     | front matter of `_pages/cv.html` and `_pages/teaching.html`                                                                                                                                            |
-| Home page featured paper | `featured:` in the front matter of `_pages/about.html` (`line:` sets its colour)                                                                                                                       |
 | Research line colours    | `_data/research_lines.yml` (tags must match each project's `papers_query`)                                                                                                                             |
 | Navigation               | `_data/navigation.yml`                                                                                                                                                                                 |
 | Citation count, h-index  | `_data/scholar.yml` (updated by the Scholar stats workflow)                                                                                                                                            |

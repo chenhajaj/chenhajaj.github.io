@@ -79,8 +79,10 @@ scripts: [paper-map]
       </div>
       <div class="lens-legends">
         <div class="lens-legend" data-lens-legend="line" role="group" aria-label="Highlight a research line">
+          {%- comment -%} Same count as the research line filter, cards and line pages: every paper tagged with the line. {%- endcomment -%}
           {%- for l in site.data.research_lines.lines -%}
-            {%- assign c = all_papers | where: 'line', l.key | size -%}
+            {%- assign rl = site.data.research.lines | where: 'key', l.key | first -%}
+            {%- assign c = rl.count | default: 0 -%}
             {%- if c > 0 -%}
               <button type="button" class="lens-chip" data-cat="{{ l.key }}" aria-pressed="false" style="--c: var(--line-{{ l.key }})">
                 <span class="lens-swatch" aria-hidden="true"></span>{{ l.name }} <span class="num">{{ c }}</span>
@@ -136,10 +138,10 @@ scripts: [paper-map]
         <span
           class="lens-note"
           aria-live="polite"
-          data-note-line="Each square is a paper, coloured by its main research line (the legend counts each paper once); hollow squares are preprints, abstracts and other non-refereed items."
+          data-note-line="Each square is a paper, coloured by its main research line; a paper can belong to two lines, so the line counts add up to more than the total. Hollow squares are preprints, abstracts and other non-refereed items."
           data-note-tier="{{ n_top }} of {{ n_refereed }} refereed papers appeared in CORE A*/A or SJR Q1 venues, and {{ n_mid }} in CORE B or SJR Q2 venues. CORE: rank when the paper appeared; SJR: the journal's quartile that year."
           data-note-lead="{{ n_student }} papers were led by a student of the lab (first author) and {{ n_chen }} by Chen; the other {{ n_others }} were led by a co-author."
-          >Each square is a paper, coloured by its main research line (the legend counts each paper once); hollow squares are preprints, abstracts and other non-refereed items.</span
+          >Each square is a paper, coloured by its main research line; a paper can belong to two lines, so the line counts add up to more than the total. Hollow squares are preprints, abstracts and other non-refereed items.</span
         >
         <span class="when-fine">Click</span><span class="when-touch">Tap</span> a year to show only that year, or a square to jump to the paper.
       </figcaption>
