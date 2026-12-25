@@ -158,6 +158,24 @@ journal + conference papers (solid) plus non-refereed items (hollow) = all
 papers. `primary` (papers whose main line it is) still exists in the data
 but is not shown.
 
+## Research reel (home page, December 2026)
+
+On wide screens (from 1000px, at least 660px tall) the home page's Research
+section pins and scrolling slides the six research lines past, each with its
+illustration at full card size and its headline result (`outcome` in
+`_projects/*.md`). The list on the left shows the current line and jumps to
+any of them; tabbing to a card brings it into view. The pattern is adapted
+from the sideways reel in Scrolltide AI Studio (MIT).
+
+- Code: `[data-reel]` in `site.js`, styles in `_sass/signal/_reel.scss`.
+- Scrolling is never hijacked or smoothed: position is arithmetic on scroll
+  progress, and only `transform`/`translate` is written per frame. `PACE`
+  sets how much scrolling the reel takes.
+- Phones, short windows, reduced motion and no JavaScript get the card grid.
+- Text is never dimmed; only the pictures of the other lines are.
+- It is the only pinned section on the site. Do not add a second to the home page.
+- Home section headings use `--fs-2xl`.
+
 ## Venue tags on publications
 
 Conference papers carry a CORE tag (rank in the CORE edition in force when the
