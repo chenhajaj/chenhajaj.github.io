@@ -1,5 +1,6 @@
 phd_students:
   - name: "Liav Cohen"
+    research_area: "Encrypted Traffic Classification in O-RAN Networks"
   - name: "Aviad Levi"
     research_area: "Auction Theory and Machine Learning"
   - name: "Omri Arbiv"
