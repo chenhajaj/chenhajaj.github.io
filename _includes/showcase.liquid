@@ -23,6 +23,7 @@
         {%- endif -%}
       </p>
       <p class="showcase-tags">
+        {%- if p.award %}<span class="showcase-tag is-award">{{ p.award }}</span> {% endif -%}
         {%- if p.lead == 'chen' -%}
           <span class="showcase-tag is-lead">Chen first author</span>
         {%- elsif p.lead == 'student' -%}

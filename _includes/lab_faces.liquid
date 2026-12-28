@@ -8,9 +8,9 @@
   <ul class="face-stack" aria-label="Current students">
     {%- for p in current -%}
       {%- assign key = site.data.research.student_line[p.name] | default: 'other' -%}
-      <li title="{{ p.name }}: {{ p.research_area | strip }}" style="--i: {{ forloop.index0 }}">
+      <li title="{{ p.name }}{% if p.research_area %}: {{ p.research_area | strip }}{% endif %}" style="--i: {{ forloop.index0 }}">
         {% include avatar.liquid name=p.name line=key size="lg" -%}
-        <span class="visually-hidden">{{ p.name }}, {{ p.research_area | strip }}</span>
+        <span class="visually-hidden">{{ p.name }}{% if p.research_area %}, {{ p.research_area | strip }}{% endif %}</span>
       </li>
     {%- endfor -%}
   </ul>

@@ -1,0 +1,172 @@
+// =============================================================================
+// Signal: research reel (home page, December 2026)
+// site.js adds .is-reel to [data-reel] on wide screens when motion is allowed:
+// the Research section pins and scrolling slides the research lines past.
+// Without .is-reel nothing here applies and the cards stay a grid
+// (_atlas.scss, and _covers.scss on phones).
+// Pattern adapted from Scrolltide AI Studio (MIT); tokens and rules are ours.
+// =============================================================================
+
+.reel.is-reel {
+  position: relative;
+
+  > .band.band-wide {
+    position: sticky;
+    top: 0;
+    grid-template-columns: minmax(0, 3.2fr) minmax(0, 8.8fr);
+    align-items: center;
+    align-content: center;
+    height: 100vh;
+    height: 100svh;
+    padding-block: calc(var(--header-h) + var(--s-4)) var(--s-5);
+  }
+
+  .band.band-wide > .band-head {
+    position: static;
+    display: block;
+    grid-column: 1;
+  }
+
+  .band-intro p {
+    max-width: none;
+  }
+
+  // The window the cards slide through: from the text column to the edge of
+  // the screen. The left edge is feathered so cards leave softly.
+  .band-body {
+    --feather: 1.5rem;
+    grid-column: 2;
+    margin-right: calc(-1 * var(--bleed, 0px));
+    margin-left: calc(-1 * var(--feather));
+    padding-left: var(--feather);
+    padding-block: var(--s-2);
+    overflow: clip;
+    mask-image: linear-gradient(to right, transparent, #000 var(--feather));
+  }
+
+  .line-cards {
+    display: flex;
+    gap: var(--s-5);
+    width: max-content;
+    will-change: transform;
+    transition: none; // follow the scrollbar exactly, even if .reveal set one
+  }
+
+  .line-cards > li {
+    flex: none;
+    width: clamp(27rem, 40vw, 36rem);
+  }
+
+  .line-card-img {
+    aspect-ratio: auto;
+    height: clamp(9rem, calc(100svh - 31rem), 21rem); // the card always fits under the header
+  }
+
+  .line-card-img img {
+    scale: 1.08; // room for the drift
+    opacity: 0.6;
+    transition: opacity 400ms var(--ease-out);
+  }
+
+  .is-current .line-card-img img,
+  .line-card:hover .line-card-img img,
+  .line-card:focus-visible .line-card-img img {
+    opacity: 1;
+  }
+
+  .line-card-title {
+    font-size: var(--fs-xl);
+    letter-spacing: -0.015em;
+  }
+}
+
+// --------------------------------------------------- where you are, jump ----
+
+.reel-nav {
+  display: grid;
+  justify-items: start;
+  margin-top: var(--s-5);
+}
+
+.reel-step {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  min-height: 2.25rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font-family: var(--font-sans);
+  font-size: var(--fs-sm);
+  font-weight: 560;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  transition: color 160ms var(--ease-out);
+
+  &::before {
+    content: "";
+    flex: none;
+    width: 2rem;
+    height: 4px;
+    border-radius: 2px;
+    background: var(--c);
+    transform: scaleX(0.3);
+    transform-origin: left;
+    transition: transform 300ms var(--ease-out);
+  }
+
+  &[aria-current],
+  &:hover {
+    color: var(--ink);
+  }
+
+  &[aria-current]::before {
+    transform: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .reel-step {
+    min-height: var(--tap);
+  }
+}
+
+// ------------------------------------------------------- home headings ----
+// Section headings on the home page carry the page after the hero, so they
+// step up to the display end of the scale.
+
+.page-home .band-head h2 {
+  font-size: var(--fs-2xl);
+  line-height: var(--lh-tight);
+  letter-spacing: -0.025em;
+}
+
+.page-home .band-wide .band-head {
+  align-items: end;
+}
+
+// Home: one row of student initials on wide screens, and no open topic left
+// alone beside an empty cell.
+@media (min-width: 1200px) {
+  .page-home .face-stack .avatar {
+    width: 2.75rem;
+    height: 2.75rem;
+    font-size: var(--fs-sm);
+  }
+
+  .page-home .face-stack {
+    padding-left: 0.3rem;
+  }
+
+  .page-home .face-stack li {
+    margin-left: -0.3rem;
+  }
+}
+
+@media (min-width: 640px) {
+  .page-home .topics li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}

@@ -16,7 +16,7 @@
             {{ p.name }}
           {%- endif -%}
         </p>
-        <p class="person-topic">{{ p.research_area | strip }}</p>
+        {%- if p.research_area %}<p class="person-topic">{{ p.research_area | strip }}</p>{% endif -%}
         <p class="person-extra">
           {%- if ln -%}
             <span class="line-tag" style="--c: var(--line-{{ key }})"><span class="line-dot" aria-hidden="true"></span>{{ ln.name }}</span>

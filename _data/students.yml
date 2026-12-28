@@ -1,6 +1,6 @@
 phd_students:
-  - name: "Udi Aharon"
-    research_area: "API Security"
+  - name: "Liav Cohen"
+    research_area: "Encrypted Traffic Classification in O-RAN Networks"
   - name: "Aviad Levi"
     research_area: "Auction Theory and Machine Learning"
   - name: "Omri Arbiv"
@@ -12,13 +12,14 @@ phd_students:
   - name: "Zohar Shimhon"
     aliases: ["Zohar Simhon"]  # spelling used in papers
     research_area: "Sampling-based Classification"
-  - name: "Tanya Zhelezni"
-    research_area: "Chatbots for Funnel Optimization"
   - name: "Ohad Nir"
     research_area: "Learning Approaches for the Chasing Repairman Problem"
   - name: "Eden Shmuel"
     research_area: "Using Machine Learning to Personalize Nutritional Treatment"
 phd_alumni:
+  - name: "Udi Aharon"
+    graduation_year: "2026"
+    research_area: "API Security"
   - name: "Yehonatan Zion"
     graduation_year: "2026"
     research_area: "Generative AI"
@@ -48,10 +49,6 @@ masters_students:
   - name: "Amit Stein"
     program: thesis
     research_area: "Multimodal Recommendation for User and Item Cold Start"
-  - name: "Liav Cohen"
-    program: project
-    institution: "Afeka College"
-    research_area: "Few-shot ANN for Low-latency Classification in O-RAN Networks"
   - name: "Stas Susha"
     program: thesis
     institution: "Holon Institute of Technology"
@@ -67,6 +64,11 @@ masters_students:
     research_area: "Real time cognitive feedback system in design education"
 
 masters_alumni:
+  - name: "Liav Cohen"
+    program: project
+    institution: "Afeka College"
+    graduation_year: "2026"
+    research_area: "Traffic Classification in O-RAN Networks"
   - name: "Eylon Yehiel"
     program: thesis
     graduation_year: "2026"

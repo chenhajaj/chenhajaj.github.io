@@ -143,10 +143,10 @@ and no side stripes.
 ## Home page order and paper counts (December 2026)
 
 The home page keeps to six blocks: the hero and paper map, the venue strip,
-Research, From our lab, Now (the four newest news items, no featured card)
+Research, From our lab, Lab news (the three newest items not shown above, no featured card)
 and The lab with the join card. Funding, partners and the career timeline
-live on the CV; explainers on /insights/. A paper should show up on the home
-page at most twice (news and From our lab), not three times.
+live on the CV; explainers on /insights/. A paper shows up on the home
+page once, in From our lab (the paper map aside).
 
 One count per research line everywhere: the number of papers tagged with
 that line (`count` in `research-data.rb`). The research cards, research
@@ -157,6 +157,24 @@ total, and the map captions say so. The hero caption spells out its sum:
 journal + conference papers (solid) plus non-refereed items (hollow) = all
 papers. `primary` (papers whose main line it is) still exists in the data
 but is not shown.
+
+## Research reel (home page, December 2026)
+
+On wide screens (from 1000px, at least 660px tall) the home page's Research
+section pins and scrolling slides the six research lines past, each with its
+illustration at full card size and its headline result (`outcome` in
+`_projects/*.md`). The list on the left shows the current line and jumps to
+any of them; tabbing to a card brings it into view. The pattern is adapted
+from the sideways reel in Scrolltide AI Studio (MIT).
+
+- Code: `[data-reel]` in `site.js`, styles in `_sass/signal/_reel.scss`.
+- Scrolling is never hijacked or smoothed: position is arithmetic on scroll
+  progress, and only `transform`/`translate` is written per frame. `PACE`
+  sets how much scrolling the reel takes.
+- Phones, short windows, reduced motion and no JavaScript get the card grid.
+- Text is never dimmed; only the pictures of the other lines are.
+- It is the only pinned section on the site. Do not add a second to the home page.
+- Home section headings use `--fs-2xl`.
 
 ## Venue tags on publications
 
@@ -212,6 +230,9 @@ dark mode, carry a text alternative, and use only facts from the papers:
   scored for Chen first author, student first author, small team, venue
   tier, having an explainer and recency, at most two per research line. A bib
   entry can opt in or out with `showcase = {true}` / `{false}`.
+- **Papers appear once.** "Lab news" shows the three newest news items, except
+  any that name a paper already on a "From our lab" card (matched by title).
+  An award in a paper's bib `note` becomes a tag on its card. /news/ lists all.
 - **Explainers**: the home page no longer has its own "In plain words"
   section (December 2026); "From our lab" links each paper's explainer and
   /insights/ lists them all. Research pages list their line's explainers,
