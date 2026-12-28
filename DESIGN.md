@@ -158,6 +158,21 @@ journal + conference papers (solid) plus non-refereed items (hollow) = all
 papers. `primary` (papers whose main line it is) still exists in the data
 but is not shown.
 
+## Daylight (December 2026)
+
+Chen found the site "dark and sad", so the wide bands turned from night blue
+to sky blue with soft sunlight, the paper became white, and cards carry more
+of their line's colour. This replaces any earlier note here about a night band.
+
+- The tokens keep their names (`--night`, `--on-night`, ...) but now follow the
+  theme: light by day (`light-tokens`), night blue in dark theme (`dark-tokens`).
+- **The site opens light for everyone**, whatever the system setting. Dark is
+  the visitor's choice through the header switch.
+- Research lines have a third colour in `_data/research_lines.yml`: a livelier
+  shade (`--line-<key>-bright`) for chart marks and dots, never for text.
+- Dark illustrations have daylight versions (`*-day.png`), made from the
+  originals by `scripts/day-illustrations/make.py`.
+
 ## Research reel (home page, December 2026)
 
 On wide screens (from 1000px, at least 660px tall) the home page's Research

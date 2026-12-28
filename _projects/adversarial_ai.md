@@ -2,7 +2,7 @@
 layout: project
 title: Adversarial artificial intelligence
 description: Machine learning for security that keeps working when attackers adapt, from malware and intrusion detection to usable CAPTCHAs and coordination under attack.
-img: assets/img/cyber_new.png
+img: assets/img/cyber-day.png
 importance: 1
 category: work
 outcome: "Conserved features significantly improve the robustness of PDF malware detectors to evasion attacks that work on real malware (USENIX Security 2019)"

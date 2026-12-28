@@ -28,11 +28,10 @@
   pointer-events: none;
   // Radial gradients are already soft; no filter: blur() (expensive, worst in Safari).
   background:
-    radial-gradient(40% 36% at 80% 14%, color-mix(in srgb, var(--line-traffic-bright) 50%, transparent), transparent 72%),
-    radial-gradient(32% 28% at 46% 2%, color-mix(in srgb, var(--line-learning-bright) 34%, transparent), transparent 72%),
-    radial-gradient(36% 32% at 72% 74%, color-mix(in srgb, var(--line-medical-bright) 30%, transparent), transparent 72%),
-    radial-gradient(32% 30% at 8% 66%, color-mix(in srgb, var(--line-similarity-bright) 28%, transparent), transparent 72%),
-    radial-gradient(28% 26% at 46% 96%, color-mix(in srgb, var(--line-incentives-bright) 22%, transparent), transparent 72%);
+    radial-gradient(30% 42% at 90% 6%, var(--glow-1), color-mix(in srgb, var(--glow-1) 55%, transparent) 38%, transparent 78%),
+    radial-gradient(46% 62% at 80% 6%, color-mix(in srgb, var(--glow-2) 85%, transparent), transparent 80%),
+    radial-gradient(40% 40% at 82% 84%, color-mix(in srgb, var(--glow-3) 60%, transparent), transparent 74%),
+    radial-gradient(40% 46% at 8% 30%, color-mix(in srgb, var(--glow-4) 70%, transparent), transparent 74%);
   transform: scale(1.04);
 }
 
@@ -670,9 +669,9 @@
   isolation: isolate;
   margin-top: var(--s-5);
   overflow: hidden;
-  // The shared card (_components.scss), neutral like the person cards.
-  --card-wash: 4%;
-  @include card(var(--card-pad), var(--ink));
+  // The shared card (_components.scss), sky tint like the person cards.
+  --card-wash: 7%;
+  @include card(var(--card-pad), var(--cobalt));
 }
 
 .join-card > .prose-block {

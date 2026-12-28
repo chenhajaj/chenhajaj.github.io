@@ -8,14 +8,6 @@
 // =============================================================================
 
 :root {
-  // The night band looks the same in both themes.
-  --night: #101a4d;
-  --night-2: #19256a;
-  --on-night: #f3f5ff;
-  --on-night-2: #c3cbef;
-  --on-night-rule: rgba(214, 222, 255, 0.18);
-  // Edge where a night band meets the page; only drawn in dark mode.
-  --night-edge: transparent;
   --radius-lg: 14px;
 }
 
@@ -126,20 +118,20 @@
 }
 
 .button-bright {
-  background: var(--on-night);
-  border-color: var(--on-night);
-  color: var(--night);
+  background: var(--cobalt);
+  border-color: var(--cobalt);
+  color: var(--paper);
 }
 
 .button-bright:hover {
-  background: #ffffff;
-  border-color: #ffffff;
-  color: var(--night);
+  background: var(--cobalt-ink);
+  border-color: var(--cobalt-ink);
+  color: var(--paper);
 }
 
 .button-ghost {
   background: transparent;
-  border-color: rgba(214, 222, 255, 0.45);
+  border-color: color-mix(in srgb, var(--on-night) 45%, transparent);
   color: var(--on-night);
 }
 
@@ -316,7 +308,7 @@
   padding: 0 var(--s-4);
   border: 1px solid var(--on-night-rule);
   border-radius: 999px;
-  background: transparent;
+  background: color-mix(in srgb, var(--paper) 60%, transparent);
   color: var(--on-night);
   font-family: var(--font-sans);
   font-size: var(--fs-sm);
@@ -399,7 +391,7 @@
   }
 
   a:hover {
-    background: rgb(255 255 255 / 0.1);
+    background: color-mix(in srgb, var(--on-night) 8%, transparent);
     border-color: var(--on-night-2);
   }
 
@@ -800,11 +792,10 @@
   padding: 0 var(--s-3);
   border: 1px solid var(--on-night-rule);
   border-radius: var(--radius);
-  background: rgba(214, 222, 255, 0.06);
+  background: color-mix(in srgb, var(--paper) 55%, transparent);
   color: var(--on-night);
   font: inherit;
   font-size: var(--fs-sm);
-  color-scheme: dark;
 }
 
 .network-find input:focus-visible {

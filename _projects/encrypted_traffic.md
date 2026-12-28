@@ -2,7 +2,7 @@
 layout: project
 title: Encrypted traffic classification
 description: Machine learning that classifies encrypted network traffic without decrypting it, for security monitoring and network management.
-img: assets/img/encrypted_new.png
+img: assets/img/encrypted-day.png
 importance: 1
 category: work
 outcome: "New application classes added in seconds with no retraining, at Random Forest accuracy (Computer Networks, 2026)"

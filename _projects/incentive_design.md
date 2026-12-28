@@ -2,7 +2,7 @@
 layout: project
 title: Incentive design
 description: Mechanism design and game theory for platforms, crowdsourcing, teams and kidney exchange, so that acting in one's own interest also serves the group.
-img: assets/img/incentive-new.png
+img: assets/img/incentive-day.png
 importance: 2
 category: work
 outcome: "A strategy-proof, efficient kidney exchange mechanism, tested on data covering 59% of US transplant centres (AAAI 2015)"

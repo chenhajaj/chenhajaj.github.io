@@ -32,9 +32,18 @@
   data.lines.forEach(function (l) {
     names[l.key] = l.name;
   });
-  ["other"].concat(Object.keys(names)).forEach(function (k) {
-    colors[k] = cs.getPropertyValue("--line-" + k + "-bright").trim() || "#8f98ab";
-  });
+  // Ink and background of the band, from the theme (light by day).
+  var band = {};
+  var text = {}; // line colours dark enough for words
+  function readColors() {
+    ["other"].concat(Object.keys(names)).forEach(function (k) {
+      colors[k] = cs.getPropertyValue("--line-" + k + "-bright").trim() || "#8f98ab";
+      text[k] = cs.getPropertyValue("--line-" + k).trim() || colors[k];
+    });
+    band.ink = cs.getPropertyValue("--on-night").trim() || "#16214f";
+    band.back = cs.getPropertyValue("--night").trim() || "#e8f3ff";
+  }
+  readColors();
 
   // Seeded random so the layout is the same on every visit.
   var seed = 7;
@@ -471,7 +480,8 @@
     nodes.forEach(function (n) {
       if (n.me) return;
       var on = lit(n);
-      ctx.strokeStyle = "rgba(214, 222, 255," + (on && anyFilter ? 0.22 : 0.06) + ")";
+      ctx.strokeStyle = band.ink;
+      ctx.globalAlpha = on && anyFilter ? 0.22 : 0.07;
       ctx.beginPath();
       ctx.moveTo(me.x, me.y);
       ctx.lineTo(n.x, n.y);
@@ -481,7 +491,8 @@
     links.forEach(function (l) {
       var on = hover && (l.a === hover || l.b === hover);
       var dim = anyFilter && !(lit(l.a) && lit(l.b));
-      ctx.strokeStyle = on ? "rgba(255,255,255,0.65)" : "rgba(214, 222, 255," + (dim ? 0.03 : 0.09) + ")";
+      ctx.strokeStyle = band.ink;
+      ctx.globalAlpha = on ? 0.65 : dim ? 0.03 : 0.1;
       ctx.lineWidth = on ? 1.5 : 1;
       ctx.beginPath();
       ctx.moveTo(l.a.x, l.a.y);
@@ -506,14 +517,14 @@
       }
       if (n.role) {
         ctx.lineWidth = 2;
-        ctx.strokeStyle = "#ffffff";
+        ctx.strokeStyle = band.ink;
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r + 3, 0, Math.PI * 2);
         ctx.stroke();
       }
       if (n === hover) {
         ctx.lineWidth = 2;
-        ctx.strokeStyle = "#ffffff";
+        ctx.strokeStyle = band.ink;
         ctx.beginPath();
         ctx.arc(n.x, n.y, n.r + (n.role ? 6.5 : 4), 0, Math.PI * 2);
         ctx.stroke();
@@ -533,12 +544,12 @@
       var k = s / Math.min(iw, ih);
       ctx.drawImage(photo, me.x - (iw * k) / 2, me.y - (ih * k) / 2.6, iw * k, ih * k);
     } else {
-      ctx.fillStyle = "#f3f5ff";
+      ctx.fillStyle = band.ink;
       ctx.fill();
     }
     ctx.restore();
     ctx.lineWidth = 3;
-    ctx.strokeStyle = "#f3f5ff";
+    ctx.strokeStyle = band.ink;
     ctx.beginPath();
     ctx.arc(me.x, me.y, me.r + 1.5, 0, Math.PI * 2);
     ctx.stroke();
@@ -562,9 +573,9 @@
       placed.push(b);
       ctx.globalAlpha = activeLine && activeLine !== "lab" && activeLine !== k ? 0.35 : 1;
       ctx.lineWidth = 4;
-      ctx.strokeStyle = "rgba(16, 26, 77, 0.9)";
+      ctx.strokeStyle = band.back;
       ctx.strokeText(b.text, b.x + 2, b.y + b.h / 2);
-      ctx.fillStyle = colors[k] || colors.other;
+      ctx.fillStyle = text[k] || text.other;
       ctx.fillText(b.text, b.x + 2, b.y + b.h / 2);
     });
     ctx.globalAlpha = 1;
@@ -598,9 +609,9 @@
         placed.push(box);
         ctx.textAlign = "left";
         ctx.lineWidth = 4;
-        ctx.strokeStyle = "rgba(16, 26, 77, 0.85)";
+        ctx.strokeStyle = band.back;
         ctx.strokeText(n.name, o.x, o.y + h / 2);
-        ctx.fillStyle = "#f3f5ff";
+        ctx.fillStyle = band.ink;
         ctx.fillText(n.name, o.x, o.y + h / 2);
         return;
       }
@@ -634,6 +645,12 @@
     }
   }
 
+  // Repaint with the right colours when the theme changes.
+  new MutationObserver(function () {
+    readColors();
+    if (!running) paint();
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
   // The dot under a point. Touch gets a wider net (22 px), since the dots
   // are smaller than a fingertip.
   function nodeAt(x, y, slop) {
@@ -663,7 +680,7 @@
     tip.textContent = "";
     var rows;
     if (n.me) {
-      tip.style.setProperty("--c", "#f3f5ff");
+      tip.style.setProperty("--c", "#2350e8");
       rows = [
         ["tip-line", "Adaptive AI Lab"],
         ["tip-title", "Chen Hajaj"],

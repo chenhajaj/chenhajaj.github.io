@@ -8,51 +8,51 @@
 # project: the slug of the matching page in _projects/
 # tags:    bib `projects` tags that put a paper in this line; keep them the
 #          same as `papers_query` in the project page so counts agree
-# color:   [light theme, dark theme]
+# color:   [light theme, dark theme, livelier light shade for chart marks and dots (never text)]
 
 lines:
   - key: traffic
     name: Encrypted traffic
     project: encrypted_traffic
     tags: [encrypted-traffic, traffic-classification]
-    color: ["#2f5bea", "#7d9bff"]
+    color: ["#2f5bea", "#7d9bff", "#3568ff"]
 
   - key: medical
     name: Medical data science
     project: icu_nutrition
     tags: [healthcare, covid-19]
-    color: ["#0e9384", "#3fd1bd"]
+    color: ["#0e9384", "#3fd1bd", "#00a08a"]
 
   - key: similarity
     name: E-commerce and multimodal AI
     project: similarity
     tags: [similarity, consumer-behavior]
-    color: ["#c2307e", "#f37ab8"]
+    color: ["#c2307e", "#f37ab8", "#e0338a"]
 
   - key: adversarial
     name: Adversarial AI
     project: adversarial_ai
     tags: [security, cyber-threat-intelligence]
-    color: ["#d93a2b", "#ff7a66"]
+    color: ["#d93a2b", "#ff7a66", "#f24835"]
 
   - key: incentives
     name: Incentive design
     project: incentive_design
     tags: [multi-agent-systems, game-theory, crowdsourcing]
-    color: ["#c46a00", "#ffb547"]
+    color: ["#c46a00", "#ffb547", "#e07c00"]
 
   - key: learning
     name: Design education
     project: constructivist_learning
     tags: [education]
-    color: ["#7a45c9", "#b996ff"]
+    color: ["#7a45c9", "#b996ff", "#8a4df0"]
 
 other:
   name: Other
-  color: ["#6b7385", "#8f98ab"]
+  color: ["#6b7385", "#8f98ab", "#75809a"]
 
 # Not a research line: the lime accent for GPU and NVIDIA items (Teaching
 # page) and the seventh colour in decorative cycles. Speech and audio papers
 # were folded into "other" in October 2026 (Chen no longer follows that path).
 accent:
-  color: ["#4d7c0f", "#a3e635"]
+  color: ["#4d7c0f", "#a3e635", "#4d7c0f"]

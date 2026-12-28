@@ -3,21 +3,34 @@
 // See DESIGN.md at the repository root for the reasoning behind each value.
 // =============================================================================
 
-// Colour: cool paper, deep ink, one cobalt accent. Kept in a mixin so print
+// Colour: white paper, deep ink, one cobalt accent, sky and sunlight. Kept in a mixin so print
 // can restore it (see the end of this file).
 @mixin light-tokens {
-  --paper: #f7f8fa;
-  --paper-2: #eceff4;
-  --ink: #141b2d;
-  --ink-2: #454f63;
-  --ink-3: #5d6679;
-  --rule: #d9dde5;
-  --rule-strong: #b9c0cc;
-  --cobalt: #2440c8;
-  --cobalt-ink: #182c94;
-  --cobalt-wash: #e6eafb;
-  --focus: #2440c8;
-  --selection: #cfd7fb;
+  --paper: #ffffff;
+  --paper-2: #f0f6ff;
+  --ink: #16213f;
+  --ink-2: #42506d;
+  --ink-3: #596681;
+  --rule: #dce5f2;
+  --rule-strong: #b3c1d8;
+  --cobalt: #2350e8;
+  --cobalt-ink: #1a3cb8;
+  --cobalt-wash: #e4edff;
+  --focus: #2350e8;
+  --selection: #ffe39a;
+  // The wide bands (home hero, co-author network, research pages, course
+  // spotlight). They keep their "night" names; by day they are a clear sky.
+  --night: #e8f3ff;
+  --night-2: #d6e9ff;
+  --on-night: #16214f;
+  --on-night-2: #414e7a;
+  --on-night-rule: rgba(22, 33, 79, 0.2);
+  --night-edge: transparent;
+  // Soft lights in the hero.
+  --glow-1: #ffd24d;
+  --glow-2: #ffc2ab;
+  --glow-3: #9ff0dc;
+  --glow-4: #9fcfff;
   color-scheme: light;
 }
 
@@ -64,8 +77,9 @@
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1); // moving on screen
 }
 
-// Dark theme: applied for system preference unless the visitor forced light,
-// and whenever the visitor forced dark.
+// Dark theme: only when the visitor picks it with the switch. The page script
+// sets data-theme="light" for everyone else (default.liquid); the media query
+// is for browsers without JavaScript.
 @mixin dark-tokens {
   --paper: #0d1322;
   --paper-2: #161e30;
@@ -84,6 +98,13 @@
   --night: #14215f;
   --night-2: #1e2d7d;
   --night-edge: rgba(154, 172, 255, 0.32);
+  --on-night: #f3f5ff;
+  --on-night-2: #c3cbef;
+  --on-night-rule: rgba(214, 222, 255, 0.18);
+  --glow-1: #5a6fd0;
+  --glow-2: #6b4c9c;
+  --glow-3: #2c7f86;
+  --glow-4: #3f5fc4;
   color-scheme: dark;
 }
 

@@ -156,10 +156,10 @@
         });
       }
       if (surface === "night") {
-        label = "#c3cbef";
-        rule = "rgba(214, 222, 255, 0.18)";
-        ring = "#ffffff";
-        wash = "rgba(214, 222, 255, 0.10)";
+        label = cs.getPropertyValue("--on-night-2").trim() || label;
+        rule = cs.getPropertyValue("--on-night-rule").trim() || rule;
+        ring = cs.getPropertyValue("--on-night").trim() || ring;
+        wash = cs.getPropertyValue("--night-2").trim() || wash;
       } else {
         label = cs.getPropertyValue("--ink-3").trim() || label;
         rule = cs.getPropertyValue("--rule-strong").trim() || rule;
