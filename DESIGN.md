@@ -143,10 +143,10 @@ and no side stripes.
 ## Home page order and paper counts (December 2026)
 
 The home page keeps to six blocks: the hero and paper map, the venue strip,
-Research, From our lab, Now (the four newest news items, no featured card)
+Research, From our lab, Lab news (the three newest items that are not papers, no featured card)
 and The lab with the join card. Funding, partners and the career timeline
-live on the CV; explainers on /insights/. A paper should show up on the home
-page at most twice (news and From our lab), not three times.
+live on the CV; explainers on /insights/. A paper shows up on the home
+page once, in From our lab (the paper map aside).
 
 One count per research line everywhere: the number of papers tagged with
 that line (`count` in `research-data.rb`). The research cards, research
@@ -230,6 +230,10 @@ dark mode, carry a text alternative, and use only facts from the papers:
   scored for Chen first author, student first author, small team, venue
   tier, having an explainer and recency, at most two per research line. A bib
   entry can opt in or out with `showcase = {true}` / `{false}`.
+- **Papers appear once.** New papers show in "From our lab"; "Lab news" shows
+  awards, grants, talks and students (`kind` other than `paper`). An award in a
+  paper's bib `note` becomes a tag on its card, and the matching news item
+  (`paper: <bib key>`) is left out of the home list. /news/ still lists all.
 - **Explainers**: the home page no longer has its own "In plain words"
   section (December 2026); "From our lab" links each paper's explainer and
   /insights/ lists them all. Research pages list their line's explainers,

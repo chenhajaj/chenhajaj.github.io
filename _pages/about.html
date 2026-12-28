@@ -123,7 +123,7 @@ msc_thesis_alumni = s.masters_alumni | where: 'program', 'thesis' -%} {%- assign
 <div class="wrap">
   {%- comment -%} Research first: the hero's map and legend introduce the six lines, and the cards right under it say what each one is. Then the lab's
   own recent papers (with their explainers), a short news list and the lab. Funding, partners and the career timeline live on the CV page; all
-  explainers on /insights/. Each paper shows up once or twice on this page, not three times. {%- endcomment %} {%- comment -%} On wide screens site.js
+  explainers on /insights/. Each paper shows up once on this page (the map aside). {%- endcomment %} {%- comment -%} On wide screens site.js
   turns this block into a sideways reel (.is-reel, _sass/signal/_reel.scss): the section pins and scrolling slides the six lines past. Everywhere else
   it is the plain grid of cards. {%- endcomment %}
   <div class="reel" id="research-lines" data-reel>
@@ -155,15 +155,19 @@ msc_thesis_alumni = s.masters_alumni | where: 'program', 'thesis' -%} {%- assign
     <div class="band-body">{% include showcase.liquid %}</div>
   </section>
 
+  {%- comment -%} Papers belong to "From our lab". This list is everything else: awards, grants, talks and students. An award for a paper already shown
+  above is skipped too (its card carries the award), matched by `paper:` in the news item. {%- endcomment %}
   <section class="band" aria-labelledby="now">
     <div class="band-head">
-      <h2 id="now">Now</h2>
-      <p><a href="{{ '/news/' | relative_url }}">All news</a></p>
+      <h2 id="now">Lab news</h2>
+      <p><a href="{{ '/news/' | relative_url }}">All news, including papers</a></p>
     </div>
     <div class="band-body">
       <ol class="news-list">
-        {%- assign sorted_news = site.news | sort: 'date' | reverse -%} {%- for item in sorted_news limit: 4 -%} {% include news_card.liquid item=item
-        %} {%- endfor -%}
+        {%- assign shown_papers = r.showcase | map: 'key' -%} {%- assign home_news = site.news | where_exp: 'n', "n.kind != 'paper'" | sort: 'date' |
+        reverse -%} {%- assign news_left = 3 -%} {%- for item in home_news -%} {%- if news_left == 0 -%}{%- break -%}{%- endif -%} {%- if item.paper
+        and shown_papers contains item.paper -%}{%- continue -%}{%- endif -%} {% include news_card.liquid item=item %} {%- assign news_left =
+        news_left | minus: 1 -%} {%- endfor -%}
       </ol>
     </div>
   </section>

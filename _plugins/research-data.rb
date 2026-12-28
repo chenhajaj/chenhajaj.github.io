@@ -305,10 +305,20 @@ module ResearchData
 
         per_line[p["line"]] += 1
       end.first(6)
+      # A paper award in the bib note becomes a tag on the card:
+      # "Best Paper Award (track) -- Second Place" -> "Best Paper Award, second place".
+      award_for = lambda do |key|
+        note = ResearchData.clean(raw[key] && raw[key][:note]).to_s
+        next nil unless note =~ /award/i
+
+        name, rank = note.gsub(/\s*\([^)]*\)/, "").split(/\s*(?:--|–|—)\s*/, 2)
+        [name, rank&.downcase].compact.join(", ")
+      end
       showcase = showcase.sort_by { |p| [-p["year"], -score.call(p)] }.map do |p|
         p.slice("key", "year", "title", "venue", "url", "line", "lead", "tier", "rank", "code")
          .merge("authors" => p["authors"], "team" => p["authors"].size, "explainer" => explainer_for[p["key"]],
-                "venue_short" => (badges[p["key"]] || {})["core_venue"] || p["venue"].sub(/^Proceedings of (the )?/, ""))
+                "venue_short" => (badges[p["key"]] || {})["core_venue"] || p["venue"].sub(/^Proceedings of (the )?/, ""),
+                "award" => award_for.call(p["key"]))
       end
 
       site.data["research"] = {
