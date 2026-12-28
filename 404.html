@@ -42,54 +42,84 @@
       (function () {
         try {
           var t = localStorage.getItem('theme');
-          if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
-        } catch (e) {}
+          document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
         if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
           document.documentElement.classList.add('motion-ok');
         }
       })();
-    </script> <link rel="preload" href="/assets/fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin> <link rel="preload" href="/assets/fonts/source-serif-4-normal-latin.woff2" as="font" type="font/woff2" crossorigin> <link rel="stylesheet" href="/assets/css/main.css?458c06ce6844bbf56203240224aba82c"> <style>
+    </script> <link rel="preload" href="/assets/fonts/figtree-normal-latin.woff2" as="font" type="font/woff2" crossorigin> <link rel="stylesheet" href="/assets/css/main.css?05bbafef8d2832a4ea8b42a66f8202b2"> <style>
   :root {
-    --line-traffic: #2f5bea;
-    --line-traffic-bright: #7d9bff;
-    --line-medical: #0e9384;
-    --line-medical-bright: #3fd1bd;
-    --line-similarity: #c2307e;
-    --line-similarity-bright: #f37ab8;
-    --line-adversarial: #d93a2b;
-    --line-adversarial-bright: #ff7a66;
-    --line-incentives: #c46a00;
-    --line-incentives-bright: #ffb547;
-    --line-learning: #7a45c9;
-    --line-learning-bright: #b996ff;
-    --line-other: #6b7385;
-    --line-other-bright: #8f98ab;
+    --line-traffic: #2257e8;
+    --line-traffic-bright: #2257e8;
+    --line-traffic-block: #2257e8;
+    --line-traffic-on: #ffffff;
+    --line-medical: #0b7a5b;
+    --line-medical-bright: #0f9670;
+    --line-medical-block: #12a37a;
+    --line-medical-on: #1d1a16;
+    --line-similarity: #bb2b75;
+    --line-similarity-bright: #e0508e;
+    --line-similarity-block: #ff9ecb;
+    --line-similarity-on: #1d1a16;
+    --line-adversarial: #c2350f;
+    --line-adversarial-bright: #ee4a25;
+    --line-adversarial-block: #ff5a36;
+    --line-adversarial-on: #1d1a16;
+    --line-incentives: #8a5a00;
+    --line-incentives-bright: #b98200;
+    --line-incentives-block: #ffc928;
+    --line-incentives-on: #1d1a16;
+    --line-learning: #6d3fd6;
+    --line-learning-bright: #7443df;
+    --line-learning-block: #7443df;
+    --line-learning-on: #ffffff;
+    --line-other: #6a645b;
+    --line-other-bright: #857e73;
     --accent: #4d7c0f;
-    --accent-bright: #a3e635;
+    --accent-bright: #4d7c0f;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --line-traffic: #7d9bff;
-      --line-medical: #3fd1bd;
-      --line-similarity: #f37ab8;
-      --line-adversarial: #ff7a66;
-      --line-incentives: #ffb547;
-      --line-learning: #b996ff;
-      --line-other: #8f98ab;
+      --line-traffic: #8fb0ff;
+      --line-traffic-bright: #8fb0ff;
+      --line-medical: #4fd9ae;
+      --line-medical-bright: #4fd9ae;
+      --line-similarity: #ff9ecb;
+      --line-similarity-bright: #ff9ecb;
+      --line-adversarial: #ff8a6d;
+      --line-adversarial-bright: #ff8a6d;
+      --line-incentives: #ffc928;
+      --line-incentives-bright: #ffc928;
+      --line-learning: #bda2ff;
+      --line-learning-bright: #bda2ff;
+      --line-other: #a8a196;
+      --line-other-bright: #a8a196;
       --accent: #a3e635;
+      --accent-bright: #a3e635;
     }
   }
   :root[data-theme="dark"] {
-    --line-traffic: #7d9bff;
-    --line-medical: #3fd1bd;
-    --line-similarity: #f37ab8;
-    --line-adversarial: #ff7a66;
-    --line-incentives: #ffb547;
-    --line-learning: #b996ff;
-    --line-other: #8f98ab;
+    --line-traffic: #8fb0ff;
+    --line-traffic-bright: #8fb0ff;
+    --line-medical: #4fd9ae;
+    --line-medical-bright: #4fd9ae;
+    --line-similarity: #ff9ecb;
+    --line-similarity-bright: #ff9ecb;
+    --line-adversarial: #ff8a6d;
+    --line-adversarial-bright: #ff8a6d;
+    --line-incentives: #ffc928;
+    --line-incentives-bright: #ffc928;
+    --line-learning: #bda2ff;
+    --line-learning-bright: #bda2ff;
+    --line-other: #a8a196;
+    --line-other-bright: #a8a196;
     --accent: #a3e635;
+    --accent-bright: #a3e635;
   }
-</style> <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"> <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png"> <link rel="alternate" type="application/atom+xml" title="Chen Hajaj — Adaptive AI Lab" href="/feed.xml"> <link rel="canonical" href="https://chenhajaj.github.io/404.html"> <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)"> <meta name="theme-color" content="#0d1322" media="(prefers-color-scheme: dark)"> </head> <body class="page-404.html"> <a class="skip-link" href="#main">Skip to content</a> <header class="site-header" id="site-header"> <div class="wrap"> <a class="wordmark" href="/">Chen Hajaj</a> <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" id="menu-toggle">Menu</button> <nav class="site-nav" id="site-nav" aria-label="Main"> <ul> <li> <a href="/projects/">Research</a> </li> <li> <a href="/publications/">Publications</a> </li> <li> <a href="/software/">Code</a> </li> <li> <a href="/people/">Lab</a> </li> <li> <a href="/teaching/">Teaching</a> </li> <li> <a href="/insights/">Explainers</a> </li> <li> <a href="/news/">News</a> </li> <li> <a href="/cv/">CV</a> </li> <li> <a href="/contact/">Contact</a> </li> </ul> </nav> <button class="icon-button theme-toggle" type="button" id="theme-toggle" aria-label="Switch colour theme"> <svg class="icon-sun" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"> <circle cx="12" cy="12" r="4"></circle> <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke-linecap="round"></path> </svg> <svg class="icon-moon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"> <path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z" stroke-linejoin="round"></path> </svg> </button> </div> </header> <main id="main" tabindex="-1"> <div class="wrap"> <section class="not-found"> <h1>Nothing at this address</h1> <p class="lead">The page may have moved when the site was reorganized. Try one of these instead.</p> <ul class="inline-links"> <li><a href="/">Home</a></li> <li><a href="/projects/">Research</a></li> <li><a href="/publications/">Publications</a></li> <li><a href="/people/">Lab</a></li> <li><a href="/insights/">Explainers</a></li> <li><a href="/contact/">Contact</a></li> </ul> </section> </div> </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <address> <p class="footer-name"> Chen Hajaj </p> <p> Associate Professor, Industrial Engineering and Management<br> Ariel University, Ariel, Israel </p> <p> Building 58, floor 3, office 42<br> <a href="mailto:chenha@g.ariel.ac.il">chenha@g.ariel.ac.il</a> </p> </address> <nav aria-labelledby="footer-site-head"> <p class="footer-head" id="footer-site-head">On this site</p> <ul class="footer-links"> <li><a href="/projects/">Research</a></li> <li><a href="/publications/">Publications</a></li> <li><a href="/software/">Code and software</a></li> <li><a href="/people/">Lab</a></li> <li><a href="/teaching/">Teaching</a></li> <li><a href="/insights/">Explainers</a></li> <li><a href="/news/">News</a></li> <li><a href="/cv/">CV</a></li> <li><a href="/contact/">Contact</a></li> <li><a href="/feed.xml">Feed</a></li> <li><a href="/accessibility/">Accessibility</a></li> <li><a href="/privacy/">Privacy</a></li> </ul> </nav> <nav aria-labelledby="footer-profiles-head"> <p class="footer-head" id="footer-profiles-head">Profiles</p> <ul class="footer-links"> <li><a href="https://scholar.google.com/citations?user=Zy2cIskAAAAJ" rel="external nofollow noopener" target="_blank">Google Scholar</a></li> <li><a href="https://github.com/chenhajaj" rel="external nofollow noopener" target="_blank">GitHub</a></li> <li><a href="https://orcid.org/0000-0001-9940-5654" rel="external nofollow noopener" target="_blank">ORCID</a></li> <li><a href="https://dblp.uni-trier.de/pid/133/1819.html" rel="external nofollow noopener" target="_blank">DBLP</a></li> <li><a href="https://www.linkedin.com/in/chen-hajaj-5ba59517" rel="external nofollow noopener" target="_blank">LinkedIn</a></li> <li><a href="https://www.researchgate.net/profile/Chen-Hajaj" rel="external nofollow noopener" target="_blank">ResearchGate</a></li> <li><a href="https://www.semanticscholar.org/author/3313085" rel="external nofollow noopener" target="_blank">Semantic Scholar</a></li> <li><a href="https://www.scopus.com/authid/detail.uri?authorId=56024371400" rel="external nofollow noopener" target="_blank">Scopus</a></li> </ul> </nav> </div> <p class="footer-meta"> © 2026 Chen Hajaj. Updated 28 December 2026. Fonts: Archivo and Source Serif 4, <a href="https://openfontlicense.org/" rel="external nofollow noopener" target="_blank">SIL Open Font License</a>. </p> </div> </footer> <script src="/assets/js/site.js?8b7781bdccecedd20ab55cd19321f88e" defer></script> <script>
+</style> <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml"> <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png"> <link rel="alternate" type="application/atom+xml" title="Chen Hajaj — Adaptive AI Lab" href="/feed.xml"> <link rel="canonical" href="https://chenhajaj.github.io/404.html"> <meta name="theme-color" content="#ffffff"> </head> <body class="page-404.html"> <a class="skip-link" href="#main">Skip to content</a> <header class="site-header" id="site-header"> <div class="wrap"> <a class="wordmark" href="/">Chen Hajaj</a> <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" id="menu-toggle">Menu</button> <nav class="site-nav" id="site-nav" aria-label="Main"> <ul> <li> <a href="/projects/">Research</a> </li> <li> <a href="/publications/">Publications</a> </li> <li> <a href="/software/">Code</a> </li> <li> <a href="/people/">Lab</a> </li> <li> <a href="/teaching/">Teaching</a> </li> <li> <a href="/insights/">Explainers</a> </li> <li> <a href="/news/">News</a> </li> <li> <a href="/cv/">CV</a> </li> <li> <a href="/contact/">Contact</a> </li> </ul> </nav> <button class="icon-button theme-toggle" type="button" id="theme-toggle" aria-label="Switch colour theme"> <svg class="icon-sun" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"> <circle cx="12" cy="12" r="4"></circle> <path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6" stroke-linecap="round"></path> </svg> <svg class="icon-moon" viewbox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"> <path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6Z" stroke-linejoin="round"></path> </svg> </button> </div> </header> <main id="main" tabindex="-1"> <div class="wrap"> <section class="not-found"> <h1>Nothing at this address</h1> <p class="lead">The page may have moved when the site was reorganized. Try one of these instead.</p> <ul class="inline-links"> <li><a href="/">Home</a></li> <li><a href="/projects/">Research</a></li> <li><a href="/publications/">Publications</a></li> <li><a href="/people/">Lab</a></li> <li><a href="/insights/">Explainers</a></li> <li><a href="/contact/">Contact</a></li> </ul> </section> </div> </main> <footer class="site-footer"> <div class="wrap"> <div class="footer-grid"> <address> <p class="footer-name"> Chen Hajaj </p> <p> Associate Professor, Industrial Engineering and Management<br> Ariel University, Ariel, Israel </p> <p> Building 58, floor 3, office 42<br> <a href="mailto:chenha@g.ariel.ac.il">chenha@g.ariel.ac.il</a> </p> </address> <nav aria-labelledby="footer-site-head"> <p class="footer-head" id="footer-site-head">On this site</p> <ul class="footer-links"> <li><a href="/projects/">Research</a></li> <li><a href="/publications/">Publications</a></li> <li><a href="/software/">Code and software</a></li> <li><a href="/people/">Lab</a></li> <li><a href="/teaching/">Teaching</a></li> <li><a href="/insights/">Explainers</a></li> <li><a href="/news/">News</a></li> <li><a href="/cv/">CV</a></li> <li><a href="/contact/">Contact</a></li> <li><a href="/feed.xml">Feed</a></li> <li><a href="/accessibility/">Accessibility</a></li> <li><a href="/privacy/">Privacy</a></li> </ul> </nav> <nav aria-labelledby="footer-profiles-head"> <p class="footer-head" id="footer-profiles-head">Profiles</p> <ul class="footer-links"> <li><a href="https://scholar.google.com/citations?user=Zy2cIskAAAAJ" rel="external nofollow noopener" target="_blank">Google Scholar</a></li> <li><a href="https://github.com/chenhajaj" rel="external nofollow noopener" target="_blank">GitHub</a></li> <li><a href="https://orcid.org/0000-0001-9940-5654" rel="external nofollow noopener" target="_blank">ORCID</a></li> <li><a href="https://dblp.uni-trier.de/pid/133/1819.html" rel="external nofollow noopener" target="_blank">DBLP</a></li> <li><a href="https://www.linkedin.com/in/chen-hajaj-5ba59517" rel="external nofollow noopener" target="_blank">LinkedIn</a></li> <li><a href="https://www.researchgate.net/profile/Chen-Hajaj" rel="external nofollow noopener" target="_blank">ResearchGate</a></li> <li><a href="https://www.semanticscholar.org/author/3313085" rel="external nofollow noopener" target="_blank">Semantic Scholar</a></li> <li><a href="https://www.scopus.com/authid/detail.uri?authorId=56024371400" rel="external nofollow noopener" target="_blank">Scopus</a></li> </ul> </nav> </div> <p class="footer-meta"> © 2026 Chen Hajaj. Updated 28 December 2026. Font: Figtree, <a href="https://openfontlicense.org/" rel="external nofollow noopener" target="_blank">SIL Open Font License</a>. </p> </div> </footer> <script src="/assets/js/site.js?d7029ae0348a01c1d1366f067e70e216" defer></script> <script>
         // Visit statistics (Google Analytics 4). Not loaded when the browser
         // sends Do Not Track or Global Privacy Control. See /privacy/.
         (function () {

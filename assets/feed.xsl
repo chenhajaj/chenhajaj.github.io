@@ -21,7 +21,7 @@
           }
           * { box-sizing: border-box; }
           body { margin: 0; background: var(--paper); color: var(--ink);
-                 font: 17px/1.6 "Source Serif 4", Georgia, serif; }
+                 font: 17px/1.6 "Figtree", Georgia, serif; }
           .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
           header { background: var(--night); color: #f3f5ff; padding: 40px 0 32px; }
           header .kicker { font: 600 12px/1.4 system-ui, sans-serif; letter-spacing: .08em;
