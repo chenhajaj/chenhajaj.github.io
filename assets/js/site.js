@@ -430,6 +430,7 @@
     var PACE = 0.6; // screens of scrolling per screen of sliding: under 1 keeps the page short
     var HOLD = 0.1; // share of a screen to rest on the first and last card
     var on = false;
+    var printing = false;
     var top = 0;
     var travel = 0; // how far the row slides
     var run = 0; // how much scrolling that takes
@@ -490,12 +491,25 @@
       });
     }
 
+    // Large default font sizes can make a card or the text column bigger than
+    // the window. Then the grid is the better layout.
+    function fits() {
+      var css = getComputedStyle(pin);
+      var tall = pin.clientHeight - parseFloat(css.paddingTop) - parseFloat(css.paddingBottom);
+      var wide = pin.clientWidth - intro.parentNode.offsetWidth;
+      return cards[0].offsetWidth <= wide && Math.max(track.offsetHeight, intro.offsetHeight) <= tall;
+    }
+
     function set() {
-      on = room.matches;
+      on = room.matches && !printing;
       stage.classList.toggle("is-reel", on);
       current = -1;
       if (on) {
         intro.appendChild(nav);
+        on = fits();
+        stage.classList.toggle("is-reel", on);
+      }
+      if (on) {
         measure();
         draw();
         return;
@@ -513,6 +527,15 @@
     window.addEventListener("resize", perFrame(set));
     window.addEventListener("load", set);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(set);
+    // On paper every card has to show, so print the grid.
+    window.addEventListener("beforeprint", function () {
+      printing = true;
+      set();
+    });
+    window.addEventListener("afterprint", function () {
+      printing = false;
+      set();
+    });
     // Tabbing to a card brings it into view.
     track.addEventListener("focusin", function (e) {
       if (!on || !e.target.matches(":focus-visible")) return;
