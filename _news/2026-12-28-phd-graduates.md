@@ -8,4 +8,4 @@ line: other
 related_posts: false
 ---
 
-Congratulations to **Yehonatan Zion** and **Udi Aharon**, who have completed their PhDs.
+Congratulations to **Yehonatan Zion** and **Udi Aharon** on completing their PhDs.
