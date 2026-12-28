@@ -5,8 +5,14 @@ description: Machine learning for security that keeps working when attackers ada
 img: assets/img/cyber_new.png
 importance: 1
 category: work
-question: "Can a model spot an attacker who knows how it works?"
-answer: "Yes, if it relies on what an attack cannot change. Conserved features make PDF malware detectors significantly more robust to attacks on real malware."
+question: "Can a model survive an attacker who knows how it works?"
+studies:
+  - ["Malware", "PDF and Android detectors under evasion attacks that work on real files"]
+  - ["CAPTCHAs", "less visible noise for people, harder for bots"]
+  - ["APIs", "injection attacks caught from only a few examples"]
+  - ["Clouds and networks", "graph models that find attacks nobody has labelled"]
+  - ["HTTP/2", "denial of service that hides by being slow"]
+  - ["Social networks", "how a few adversaries can block a group's consensus"]
 outcome: "Conserved features significantly improve the robustness of PDF malware detectors to evasion attacks that work on real malware (USENIX Security 2019)"
 featured_label: "Featured research collection"
 featured_url: "/publications/?line=adversarial"

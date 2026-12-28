@@ -12,7 +12,7 @@ layout: default
         <h1 id="project-title">{{ page.title }}</h1>
         {%- if page.question %}
           <p class="project-question">{{ page.question }}</p>
-          <p class="lead">{{ page.answer | escape }}</p>
+          <p class="lead">{{ page.description }}</p>
         {%- endif %}
         {%- if line %}
           <dl class="atlas-stats project-stats">

@@ -10,17 +10,19 @@ Chen found both the night-blue design and a pale "daylight" version dull and
 chose "Six questions" from three new looks. **Where older notes in this file
 disagree with this section, this section wins.**
 
-- **Idea.** The lab's work is told as six plain questions with short answers.
+- **Idea.** The lab's work is told as six plain questions, each with a list of the
+  concrete studies behind it (Chen: one result per line was too general and hid
+  the diversity of the research).
   Home opens with "What happens to AI after it leaves the lab?".
 - **Colour.** White page, warm black ink, and six solid colours, one per research
   line (`block` in `_data/research_lines.yml`: tile colour and the text on it).
   Flat only: no gradients, glows, shadows or floating panels. `color` holds the
   text shade, the dark-theme shade and the chart shade of the same line.
 - **Type.** Figtree for everything (self-hosted), headings at 800.
-- **Tiles.** `_includes/question_tiles.liquid`; the question and answer live in
+- **Tiles.** `_includes/question_tiles.liquid`; the question and `studies` live in
   `_projects/*.md`, the drawings in `_includes/question_art/<line>.liquid`
   (simple flat shapes, 300x150, no text). Research pages open on the same colour
-  and drawing. The answers restate published results; keep them checkable.
+  and drawing. Every study restates published work; keep them specific and checkable.
 - **Links and buttons** are ink, orange-red on hover. One orange button per page
   at most (`.button-hot`).
 - **Home order:** question and portrait, six tiles, recent papers, news and

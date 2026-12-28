@@ -5,8 +5,14 @@ description: Machine learning on clinical records, from ICU nutrition and mortal
 img: assets/img/medical_new.png
 importance: 2
 category: work
-question: "What can the first 48 hours in intensive care tell us?"
-answer: "Who is at risk. Nutrition and clinical data from 2,942 patients predict mortality with a C‑index of 0.76."
+question: "What can routine medical records warn us about?"
+studies:
+  - ["Intensive care", "mortality risk from the first 48 hours, in 2,942 patients"]
+  - ["Dementia", "risk up to ten years ahead, from routine blood tests"]
+  - ["Children", "ruling out drug-resistant urinary infections, from 35,830 cases"]
+  - ["Nutrition", "early signs that tube feeding will fail"]
+  - ["Lungs", "who is prone to mycobacterial infection in bronchiectasis"]
+  - ["Epidemics", "the spread of COVID-19, more than a month ahead"]
 outcome: "ICU mortality predicted from the first 48 hours of nutrition and clinical data (C-index 0.76, 2,942 patients; IEEE Access, 2025)"
 featured_label: "Healthcare AI publications"
 featured_url: "/publications/?line=medical"

@@ -15,8 +15,9 @@ s.masters_students.size -%} {%- if phd_n <= 12 -%}{%- assign phd_w = words[phd_n
   <div class="q-hero-text">
     <h1 id="hero-title">What happens to AI after it leaves the lab?</h1>
     <p class="q-hero-lead">
-      Networks change, attackers adapt and every hospital is different. I am Chen Hajaj, Associate Professor at Ariel University, and my group builds
-      machine learning that holds up when that happens.
+      Networks change, attackers adapt and every hospital is different. I am Chen Hajaj, Associate Professor at Ariel University. My group builds
+      machine learning that holds up when that happens, on problems from malware and encrypted networks to dementia, kidney exchange and the design
+      studio.
     </p>
     <div class="actions">
       <a class="button" href="#questions">See the six questions</a>
@@ -27,7 +28,13 @@ s.masters_students.size -%} {%- if phd_n <= 12 -%}{%- assign phd_w = words[phd_n
   <div class="q-hero-photo">{% include figure.liquid path="assets/img/me.jpeg" alt="Chen Hajaj" sizes="300px" loading="eager" %}</div>
 </section>
 
-<section id="questions" aria-label="Six research questions">{% include question_tiles.liquid level=2 %}</section>
+<section id="questions" aria-label="Six research questions">
+  {% include question_tiles.liquid level=2 %}
+  <p class="q-also wrap">
+    <b>And further afield:</b> predicting the emotions behind the music people choose, measuring defects in 3D-printed titanium, and tracing faults in
+    microservices to their cause. <a href="{{ '/publications/' | relative_url }}">See all {{ r.papers }} publications</a>
+  </p>
+</section>
 
 <div class="wrap">
   <section class="q-section" aria-labelledby="ours">

@@ -5,8 +5,13 @@ description: Language analysis of design-studio critiques that measures how stud
 img: assets/img/design-new.png
 importance: 3
 category: work
-question: "What makes a good conversation about a design?"
-answer: "New ideas. Critiques held in virtual reality brought up new design concepts at a higher rate than conventional ones."
+question: "How do students learn, and what does AI change?"
+studies:
+  - ["AI in class", "an advantage from language models that did not last to the follow-up test"]
+  - ["Virtual reality", "more new ideas in design critiques held in VR"]
+  - ["Tutors", "academics and practitioners draw out different ideas"]
+  - ["Tone", "how sentiment in a critique affects new concepts"]
+  - ["Study groups", "online groups that help weaker students make up ground"]
 outcome: "New design concepts appeared at a higher rate in VR critiques than in conventional ones (CAADRIA 2025)"
 featured_label: "Education publications"
 featured_url: "/publications/?line=learning"

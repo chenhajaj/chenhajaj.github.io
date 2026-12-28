@@ -217,6 +217,7 @@ main .showcase-explainer:hover,
 }
 
 .q-tile {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--s-4);
@@ -241,27 +242,53 @@ main .showcase-explainer:hover,
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.02em;
+}
+
+// The question is the link; its hit area covers the whole tile.
+.q-link,
+.q-link:hover {
+  color: var(--on);
   text-decoration-line: underline;
   text-decoration-color: transparent;
   text-decoration-thickness: 3px;
   text-underline-offset: 0.14em;
 }
 
-.q-tile:hover {
-  color: var(--on);
+.q-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 
-.q-tile:hover .q-title {
+.q-tile:hover .q-link {
   text-decoration-color: currentColor;
 }
 
-.q-tile:focus-visible {
+.q-link:focus-visible {
+  outline: none;
+}
+
+.q-link:focus-visible::after {
   outline: 4px solid var(--on);
   outline-offset: -8px;
 }
 
-.q-answer {
-  font-size: var(--fs-body);
+.q-studies {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-md);
+  line-height: 1.4;
+}
+
+.q-studies li {
+  padding-block: 0.6rem;
+  border-top: 1px solid color-mix(in srgb, var(--on) 40%, transparent);
+}
+
+.q-also {
+  padding-block: var(--s-6) 0;
+  font-size: var(--fs-lg);
   line-height: 1.5;
 }
 
