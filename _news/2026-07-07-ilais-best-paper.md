@@ -5,7 +5,6 @@ date: 2026-07-07 00:00:00+0300
 inline: true
 kind: award
 line: similarity
-paper: yehiel2026ilais
 related_posts: false
 ---
 

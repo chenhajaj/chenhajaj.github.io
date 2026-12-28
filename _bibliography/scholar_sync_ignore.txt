@@ -27,3 +27,6 @@ title:RoBERTa-Augmented Synthesis for Detecting Malicious API Requests  # retitl
 
 # --- Already listed under a different title or record -------------------------
 title:Agent-Mediated Electronic Commerce. Designing Trading Strategies and Mechanisms for Electronic Markets: AMEC/TADA 2015, Istanbul, Turkey, May 4, 2015, and AMEC/TADA 2016, New York, NY, USA, July 10, 2016, Revised Selected Papers  # = ceppi2017agent (edited volume)
+
+# --- Not listed on the site ----------------------------------------------------
+title:FALCON: Few-shot ANN for Low-latency Classification in O-RAN Networks

@@ -155,19 +155,20 @@ msc_thesis_alumni = s.masters_alumni | where: 'program', 'thesis' -%} {%- assign
     <div class="band-body">{% include showcase.liquid %}</div>
   </section>
 
-  {%- comment -%} Papers belong to "From our lab". This list is everything else: awards, grants, talks and students. An award for a paper already shown
-  above is skipped too (its card carries the award), matched by `paper:` in the news item. {%- endcomment %}
+  {%- comment -%} The newest news that "From our lab" does not already show: an item naming a paper on one of those cards is skipped, so nothing appears
+  twice. {%- endcomment %}
   <section class="band" aria-labelledby="now">
     <div class="band-head">
       <h2 id="now">Lab news</h2>
-      <p><a href="{{ '/news/' | relative_url }}">All news, including papers</a></p>
+      <p><a href="{{ '/news/' | relative_url }}">All news</a></p>
     </div>
     <div class="band-body">
       <ol class="news-list">
-        {%- assign shown_papers = r.showcase | map: 'key' -%} {%- assign home_news = site.news | where_exp: 'n', "n.kind != 'paper'" | sort: 'date' |
-        reverse -%} {%- assign news_left = 3 -%} {%- for item in home_news -%} {%- if news_left == 0 -%}{%- break -%}{%- endif -%} {%- if item.paper
-        and shown_papers contains item.paper -%}{%- continue -%}{%- endif -%} {% include news_card.liquid item=item %} {%- assign news_left =
-        news_left | minus: 1 -%} {%- endfor -%}
+        {%- assign home_news = site.news | sort: 'date' | reverse -%} {%- assign news_left = 3 -%} {%- for item in home_news -%} {%- if news_left ==
+        0 -%}{%- break -%}{%- endif -%} {%- assign shown_above = false -%} {%- assign item_text = item.content | downcase -%} {%- for p in r.showcase
+        -%} {%- assign paper_title = p.title | downcase -%} {%- if item_text contains paper_title -%}{%- assign shown_above = true -%}{%- endif -%}
+        {%- endfor -%} {%- if shown_above -%}{%- continue -%}{%- endif -%} {% include news_card.liquid item=item %} {%- assign news_left = news_left |
+        minus: 1 -%} {%- endfor -%}
       </ol>
     </div>
   </section>

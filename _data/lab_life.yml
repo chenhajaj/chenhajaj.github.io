@@ -17,7 +17,7 @@
 - when: "2026"
   icon: student
   title: "Graduations"
-  text: "Yehonatan Zion (PhD, generative AI) and Yona Elbar (thesis MSc, multimodal pipelines) graduated."
+  text: "Yehonatan Zion (PhD, generative AI), Udi Aharon (PhD, API security) and Yona Elbar (thesis MSc, multimodal pipelines) graduated."
   link: /people/#alumni
 - when: "February 2026"
   icon: globe
