@@ -124,7 +124,7 @@
       var smooth = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
       window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "auto" });
       if (window.history && history.replaceState && location.hash) history.replaceState(null, "", location.pathname + location.search);
-      var name = document.getElementById("hero-name");
+      var name = document.getElementById("hero-title");
       if (name) {
         name.setAttribute("tabindex", "-1");
         name.focus({ preventScroll: true });

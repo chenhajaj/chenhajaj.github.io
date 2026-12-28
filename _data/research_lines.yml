@@ -23,28 +23,28 @@ lines:
     name: Medical data science
     project: icu_nutrition
     tags: [healthcare, covid-19]
-    color: ["#0b7a5b", "#4fd9ae", "#12a37a"]
+    color: ["#0b7a5b", "#4fd9ae", "#0f9670"]
     block: ["#12a37a", "#1d1a16"]
 
   - key: similarity
     name: E-commerce and multimodal AI
     project: similarity
     tags: [similarity, consumer-behavior]
-    color: ["#bb2b75", "#ff9ecb", "#f0639f"]
+    color: ["#bb2b75", "#ff9ecb", "#e0508e"]
     block: ["#ff9ecb", "#1d1a16"]
 
   - key: adversarial
     name: Adversarial AI
     project: adversarial_ai
     tags: [security, cyber-threat-intelligence]
-    color: ["#c2350f", "#ff8a6d", "#ff5a36"]
+    color: ["#c2350f", "#ff8a6d", "#ee4a25"]
     block: ["#ff5a36", "#1d1a16"]
 
   - key: incentives
     name: Incentive design
     project: incentive_design
     tags: [multi-agent-systems, game-theory, crowdsourcing]
-    color: ["#8a5a00", "#ffc928", "#eaa900"]
+    color: ["#8a5a00", "#ffc928", "#b98200"]
     block: ["#ffc928", "#1d1a16"]
 
   - key: learning
@@ -56,7 +56,7 @@ lines:
 
 other:
   name: Other
-  color: ["#6a645b", "#a8a196", "#8d867b"]
+  color: ["#6a645b", "#a8a196", "#857e73"]
 
 # Not a research line: the lime accent for GPU and NVIDIA items (Teaching
 # page) and the seventh colour in decorative cycles. Speech and audio papers
