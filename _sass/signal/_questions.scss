@@ -1,0 +1,469 @@
+// =============================================================================
+// Six questions (December 2026)
+// Chen chose this look from three ("Home page, three new looks", option C).
+// White page, warm black ink, one typeface, and solid colour: every research
+// line owns one flat colour. No gradients, no shadows, no floating panels.
+// Loaded last on purpose: it settles the frame for the whole site.
+// =============================================================================
+
+// ------------------------------------------------------------ type, links ----
+
+h1 {
+  font-size: clamp(2.5rem, 1.6rem + 3vw, 3.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+}
+
+h2,
+.band-head h2 {
+  font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.125rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+h3 {
+  font-weight: 700;
+}
+
+.site-header .wordmark {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+main a:not([class]),
+main .showcase-explainer,
+.site-footer a {
+  color: var(--ink);
+  text-decoration-color: color-mix(in srgb, var(--ink) 45%, transparent);
+}
+
+main a:not([class]):hover,
+main .showcase-explainer:hover,
+.site-footer a:hover {
+  color: var(--link-hover);
+  text-decoration-color: currentColor;
+}
+
+.site-nav a {
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.site-nav a[aria-current="page"] {
+  border-bottom: 3px solid var(--line-adversarial-block);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.button {
+  min-height: 3rem;
+  border: 2px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 1rem;
+}
+
+.button:hover {
+  background: var(--link-hover);
+  border-color: var(--link-hover);
+  color: var(--paper);
+}
+
+.button-quiet {
+  background: transparent;
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.button-quiet:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+
+.button-hot,
+.button-hot:hover {
+  background: var(--line-adversarial-block);
+  border-color: var(--line-adversarial-block);
+  color: var(--line-adversarial-on);
+}
+
+.button-hot:hover {
+  border-color: var(--ink);
+}
+
+// The header stays a plain white bar: no pill, no shadow.
+.site-header,
+.site-header.is-floating {
+  background: var(--paper);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.site-header.is-scrolled {
+  border-bottom: 1px solid var(--rule);
+}
+
+.site-header .wrap::before,
+.site-header.is-floating .wrap::before {
+  content: none;
+}
+
+// ------------------------------------------------------------------ hero ----
+
+.q-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  padding-block: clamp(1.5rem, 4vw, 3.25rem) clamp(2.5rem, 6vw, 5rem);
+}
+
+.q-hero h1 {
+  font-size: clamp(2.6rem, 1.2rem + 4.6vw, 5rem);
+  line-height: 1.02;
+}
+
+.q-hero-lead {
+  max-width: 36em;
+  margin-top: var(--s-5);
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.3125rem);
+  line-height: 1.5;
+}
+
+.q-hero .actions {
+  margin-top: var(--s-5);
+}
+
+.q-hero-photo {
+  width: clamp(9rem, 24vw, 18.75rem);
+}
+
+.q-hero-photo figure {
+  margin: 0;
+}
+
+.q-hero-photo img {
+  width: 100%;
+  aspect-ratio: 30 / 38;
+  object-fit: cover;
+  object-position: 50% 20%;
+  border-radius: var(--radius);
+}
+
+.q-hero .profile-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+  margin: var(--s-5) 0 0 -0.7rem;
+  padding: 0;
+  list-style: none;
+
+  a {
+    display: inline-grid;
+    place-items: center;
+    width: var(--tap);
+    height: var(--tap);
+    color: var(--ink);
+  }
+
+  a:hover {
+    color: var(--link-hover);
+  }
+
+  svg {
+    width: 1.375rem;
+    height: 1.375rem;
+  }
+
+  .pi-fill {
+    fill: currentColor;
+  }
+
+  .pi-stroke {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+@media (max-width: 720px) {
+  .q-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .q-hero-photo {
+    order: -1;
+    width: 7.5rem;
+  }
+}
+
+// ----------------------------------------------------------------- tiles ----
+
+.q-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.q-tiles > li {
+  display: grid;
+}
+
+.q-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding: clamp(1.5rem, 3.2vw, 2.75rem);
+  background: var(--block);
+  color: var(--on);
+  text-decoration: none;
+}
+
+.q-art {
+  width: 100%;
+  max-width: 23.75rem;
+  height: auto;
+}
+
+.q-tile .q-art {
+  margin-bottom: var(--s-2);
+}
+
+.q-title {
+  font-size: clamp(1.625rem, 1.1rem + 1.35vw, 2.125rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+// The question is the link; its hit area covers the whole tile.
+.q-link,
+.q-link:hover {
+  color: var(--on);
+  text-decoration-line: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.14em;
+}
+
+.q-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.q-tile:hover .q-link {
+  text-decoration-color: currentColor;
+}
+
+.q-link:focus-visible {
+  outline: none;
+}
+
+.q-link:focus-visible::after {
+  outline: 4px solid var(--on);
+  outline-offset: -8px;
+}
+
+.q-studies {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--fs-md);
+  line-height: 1.4;
+}
+
+.q-studies li {
+  padding-block: 0.6rem;
+  border-top: 1px solid color-mix(in srgb, var(--on) 40%, transparent);
+}
+
+.q-also {
+  padding-block: var(--s-6) 0;
+  font-size: var(--fs-lg);
+  line-height: 1.5;
+}
+
+.q-foot {
+  margin-top: auto;
+  padding-top: var(--s-3);
+  font-size: var(--fs-md);
+  font-weight: 700;
+}
+
+@media (max-width: 1000px) {
+  .q-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .q-tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .q-tile .q-art {
+    max-width: 13rem;
+  }
+}
+
+// Tiles that run to the screen edges from inside the page column.
+.q-bleed {
+  margin-inline: calc(50% - 50vw);
+}
+
+body {
+  overflow-x: clip;
+}
+
+// ------------------------------------------------- the rest of the home ----
+
+.q-section {
+  padding-block: clamp(3rem, 7vw, 5.5rem) 0;
+}
+
+.q-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-6);
+  margin-bottom: var(--s-5);
+}
+
+.page-home h2 {
+  font-size: clamp(1.875rem, 1.4rem + 1.8vw, 2.5rem);
+}
+
+.page-home .q-title {
+  font-size: clamp(1.625rem, 1.1rem + 1.35vw, 2.125rem);
+}
+
+.q-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2.5rem, 6vw, 4rem);
+  padding-block: clamp(3rem, 7vw, 5.5rem);
+}
+
+.q-hero .actions,
+.q-pair .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  margin-top: var(--s-5);
+}
+
+.q-pair h2 {
+  margin-bottom: var(--s-4);
+}
+
+@media (max-width: 860px) {
+  .q-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.q-news {
+  margin: 0 0 var(--s-4);
+  padding: 0;
+  list-style: none;
+  border-top: 2px solid var(--ink);
+}
+
+.q-news li {
+  padding-block: var(--s-4);
+  border-bottom: 1px solid var(--rule-strong);
+  line-height: 1.5;
+}
+
+.q-news em {
+  font-style: normal;
+}
+
+// Paper cards: white, with the line's colour as a solid bar on top.
+.showcase .showcase-card {
+  padding: var(--s-4) 0 var(--s-5);
+  border: 0;
+  border-top: 8px solid var(--bar);
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+// -------------------------------------------------------- research pages ----
+
+.project-hero {
+  --night: var(--block);
+  --on-night: var(--on);
+  --on-night-2: var(--on);
+  --on-night-rule: currentColor;
+  --ink: var(--on);
+  background: var(--block);
+  border: 0;
+  padding-block: clamp(2rem, 5vw, 4rem);
+}
+
+.project-hero h1 {
+  font-size: clamp(2.5rem, 1.6rem + 3vw, 3.75rem);
+}
+
+.project-hero .crumb {
+  font-weight: 700;
+}
+
+.project-question {
+  margin-top: var(--s-5);
+  font-size: clamp(1.375rem, 1.1rem + 1vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.project-hero .lead {
+  margin-top: var(--s-3);
+  color: var(--on);
+}
+
+.project-hero :focus-visible {
+  outline-color: var(--on);
+}
+
+.project-hero-art .q-art {
+  max-width: 34rem;
+  margin-left: auto;
+}
+
+@media (max-width: 860px) {
+  .project-hero-art {
+    order: -1;
+  }
+
+  .project-hero-art .q-art {
+    max-width: 14rem;
+    margin-left: 0;
+  }
+}
+
+// Course spotlight: a flat yellow block, the same in both themes.
+.spotlight {
+  --night: var(--line-incentives-block);
+  --on-night: var(--line-incentives-on);
+  --on-night-2: var(--line-incentives-on);
+  --on-night-rule: rgba(29, 26, 22, 0.35);
+  --paper: #ffffff;
+  background: var(--night);
+  box-shadow: none;
+}
+
+.spotlight .course-flow li.is-gpu {
+  color: #ffffff;
+  background: #1d1a16;
+}

@@ -24,9 +24,9 @@ scripts: [paper-map]
         <div class="choice-list">
           <label class="choice"><input type="radio" name="line" value="all" checked> All lines <span class="count"></span></label>
           {%- for l in site.data.research_lines.lines %}
-          <label class="choice" style="--c: var(--line-{{ l.key }})"><input type="radio" name="line" value="{{ l.key }}"> <span class="choice-name"><span class="choice-dot" aria-hidden="true"></span>{{ l.name }}</span> <span class="count"></span></label>
+          <label class="choice" style="--c: var(--line-{{ l.key }}-bright)"><input type="radio" name="line" value="{{ l.key }}"> <span class="choice-name"><span class="choice-dot" aria-hidden="true"></span>{{ l.name }}</span> <span class="count"></span></label>
           {%- endfor %}
-          <label class="choice" style="--c: var(--line-other)"><input type="radio" name="line" value="other"> <span class="choice-name"><span class="choice-dot" aria-hidden="true"></span>{{ site.data.research_lines.other.name }}</span> <span class="count"></span></label>
+          <label class="choice" style="--c: var(--line-other-bright)"><input type="radio" name="line" value="other"> <span class="choice-name"><span class="choice-dot" aria-hidden="true"></span>{{ site.data.research_lines.other.name }}</span> <span class="count"></span></label>
         </div>
       </fieldset>
 
@@ -84,14 +84,14 @@ scripts: [paper-map]
             {%- assign rl = site.data.research.lines | where: 'key', l.key | first -%}
             {%- assign c = rl.count | default: 0 -%}
             {%- if c > 0 -%}
-              <button type="button" class="lens-chip" data-cat="{{ l.key }}" aria-pressed="false" style="--c: var(--line-{{ l.key }})">
+              <button type="button" class="lens-chip" data-cat="{{ l.key }}" aria-pressed="false" style="--c: var(--line-{{ l.key }}-bright)">
                 <span class="lens-swatch" aria-hidden="true"></span>{{ l.name }} <span class="num">{{ c }}</span>
               </button>
             {%- endif -%}
           {%- endfor -%}
           {%- assign c = all_papers | where: 'line', 'other' | size -%}
           {%- if c > 0 -%}
-            <button type="button" class="lens-chip" data-cat="other" aria-pressed="false" style="--c: var(--line-other)">
+            <button type="button" class="lens-chip" data-cat="other" aria-pressed="false" style="--c: var(--line-other-bright)">
               <span class="lens-swatch" aria-hidden="true"></span>{{ site.data.research_lines.other.name }} <span class="num">{{ c }}</span>
             </button>
           {%- endif -%}

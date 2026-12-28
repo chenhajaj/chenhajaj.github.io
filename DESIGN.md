@@ -4,6 +4,34 @@ This file records how the site is designed, so future edits (by hand or with
 an AI assistant) stay consistent. The styles live in `_sass/signal/`, the
 behaviour in `assets/js/site.js`.
 
+## Six questions (December 2026): the current look
+
+Chen found both the night-blue design and a pale "daylight" version dull and
+chose "Six questions" from three new looks. **Where older notes in this file
+disagree with this section, this section wins.**
+
+- **Idea.** The lab's work is told as six plain questions, each with a list of the
+  concrete studies behind it (Chen: one result per line was too general and hid
+  the diversity of the research).
+  Home opens with "What happens to AI after it leaves the lab?".
+- **Colour.** White page, warm black ink, and six solid colours, one per research
+  line (`block` in `_data/research_lines.yml`: tile colour and the text on it).
+  Flat only: no gradients, glows, shadows or floating panels. `color` holds the
+  text shade, the dark-theme shade and the chart shade of the same line.
+- **Type.** Figtree for everything (self-hosted), headings at 800.
+- **Tiles.** `_includes/question_tiles.liquid`; the question and `studies` live in
+  `_projects/*.md`, the drawings in `_includes/question_art/<line>.liquid`
+  (simple flat shapes, 300x150, no text). Research pages open on the same colour
+  and drawing. Every study restates published work; keep them specific and checkable.
+- **Links and buttons** are ink, orange-red on hover. One orange button per page
+  at most (`.button-hot`).
+- **Home order:** question and portrait, six tiles, recent papers, news and
+  invitation. The paper map is on Publications, the topics on /projects/.
+- **Papers appear once** on the home page: "Lab news" skips any item that names a
+  paper already on a card.
+- The site opens light for everyone; dark is the visitor's choice.
+- Styles: `_sass/signal/_questions.scss`, loaded last.
+
 ## Who the site is for
 
 1. Prospective PhD and MSc students deciding whether to write.
@@ -157,24 +185,6 @@ total, and the map captions say so. The hero caption spells out its sum:
 journal + conference papers (solid) plus non-refereed items (hollow) = all
 papers. `primary` (papers whose main line it is) still exists in the data
 but is not shown.
-
-## Research reel (home page, December 2026)
-
-On wide screens (from 1000px, at least 660px tall) the home page's Research
-section pins and scrolling slides the six research lines past, each with its
-illustration at full card size and its headline result (`outcome` in
-`_projects/*.md`). The list on the left shows the current line and jumps to
-any of them; tabbing to a card brings it into view. The pattern is adapted
-from the sideways reel in Scrolltide AI Studio (MIT).
-
-- Code: `[data-reel]` in `site.js`, styles in `_sass/signal/_reel.scss`.
-- Scrolling is never hijacked or smoothed: position is arithmetic on scroll
-  progress, and only `transform`/`translate` is written per frame. `PACE`
-  sets how much scrolling the reel takes.
-- Phones, short windows, reduced motion and no JavaScript get the card grid.
-- Text is never dimmed; only the pictures of the other lines are.
-- It is the only pinned section on the site. Do not add a second to the home page.
-- Home section headings use `--fs-2xl`.
 
 ## Venue tags on publications
 

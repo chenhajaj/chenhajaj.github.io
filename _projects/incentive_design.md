@@ -5,6 +5,14 @@ description: Mechanism design and game theory for platforms, crowdsourcing, team
 img: assets/img/incentive-new.png
 importance: 2
 category: work
+question: "Can rules make selfish choices good for everyone?"
+studies:
+  - ["Kidney exchange", "rules under which transplant centres do best by reporting every pair"]
+  - ["Marketplaces", "when a platform earns more by listing less"]
+  - ["Price comparison", "why showing buyers fewer prices can work better"]
+  - ["Crowdsourcing", "dummy events that keep workers alert"]
+  - ["Teams", "forming groups when everyone has their own preferences"]
+  - ["Work under attack", "assigning tasks when an attacker can target the workers"]
 outcome: "A strategy-proof, efficient kidney exchange mechanism, tested on data covering 59% of US transplant centres (AAAI 2015)"
 featured_label: "Mechanism design publications"
 featured_url: "/publications/?line=incentives"

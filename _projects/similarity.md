@@ -5,6 +5,12 @@ description: Multimodal AI that combines images, text and purchase data to judge
 img: assets/img/tourism-new.png
 importance: 3
 category: work
+question: "When are two products, places or shoppers alike?"
+studies:
+  - ["Fashion", "recommending items nobody has bought yet, from images and text"]
+  - ["Pricing", "setting a price from similar products"]
+  - ["Travel", "how alike two destinations are, compared with how people see them"]
+  - ["Shoppers", "mobile and desktop buyers take different paths to purchase"]
 outcome: "Multimodal product embeddings give a 7% relative gain in cold-start hit rate on H&M data (ICIS 2024)"
 featured_label: "Multimodal research"
 featured_url: "/publications/?line=similarity"

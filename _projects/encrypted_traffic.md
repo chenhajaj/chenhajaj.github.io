@@ -5,6 +5,14 @@ description: Machine learning that classifies encrypted network traffic without 
 img: assets/img/encrypted_new.png
 importance: 1
 category: work
+question: "What can you learn from traffic you cannot read?"
+studies:
+  - ["New apps", "added in seconds, with no retraining"]
+  - ["Post-quantum", "recognising traffic under the new encryption algorithms"]
+  - ["The unknown", "what it costs a model to say \"I don't know\""]
+  - ["Online games", "predicting how well Call of Duty plays, from the network"]
+  - ["Little data", "augmentation and generative models that stretch small datasets"]
+  - ["Fair tests", "how the evaluation protocol can change the winner"]
 outcome: "New application classes added in seconds with no retraining, at Random Forest accuracy (Computer Networks, 2026)"
 featured_label: "New Computer Networks paper"
 featured_url: "https://doi.org/10.1016/j.comnet.2026.112739"

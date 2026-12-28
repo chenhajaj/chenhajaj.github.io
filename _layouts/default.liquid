@@ -6,28 +6,24 @@
       (function () {
         try {
           var t = localStorage.getItem('theme');
-          if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
-        } catch (e) {}
+          document.documentElement.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light');
+        } catch (e) {
+          document.documentElement.setAttribute('data-theme', 'light');
+        }
         if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
           document.documentElement.classList.add('motion-ok');
         }
       })();
     </script>
-    <link rel="preload" href="{{ '/assets/fonts/archivo-normal-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="{{ '/assets/fonts/source-serif-4-normal-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ '/assets/fonts/figtree-normal-latin.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url | bust_css_cache }}">
     {% include line_colors.liquid %}
     <link rel="icon" href="{{ '/assets/img/favicon.svg' | relative_url }}" type="image/svg+xml">
     <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">
     <link rel="alternate" type="application/atom+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
     <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | prepend: site.baseurl | prepend: site.url }}">
-    {%- if page.url == '/' %}
-    {%- comment -%} The home page opens on the night band, the same in both themes. {%- endcomment %}
-    <meta name="theme-color" content="#101a4d" data-fixed>
-    {%- else %}
-    <meta name="theme-color" content="#f7f8fa" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#0d1322" media="(prefers-color-scheme: dark)">
-    {%- endif %}
+    {%- comment -%} The site opens light for everyone; the switch in the header changes it, and site.js updates this colour. {%- endcomment %}
+    <meta name="theme-color" content="#ffffff">
   </head>
 
   <body class="page-{{ page.url | replace: '/', ' ' | strip | split: ' ' | first | default: 'home' }}">

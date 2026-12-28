@@ -1,0 +1,31 @@
+{%- comment -%}
+  The six research questions as solid colour tiles (home and /projects/).
+  Question and studies: _projects/*.md front matter
+  (studies: [subject, what it is about], one per real paper or group of papers). Colours: block in
+  _data/research_lines.yml. Drawings: _includes/question_art/<line>.liquid.
+  Parameter: level (heading level, default 2).
+{%- endcomment -%}
+{%- assign level = include.level | default: 2 -%}
+{%- assign q_projects = site.projects | sort: 'importance' -%}
+<ul class="q-tiles">
+  {%- for project in q_projects -%}
+    {%- if project.question -%}
+      {%- assign slug = project.url | split: '/' | last -%}
+      {%- assign line = site.data.research.by_project[slug] -%}
+      <li>
+        <div class="q-tile" style="--block: var(--line-{{ line.key }}-block); --on: var(--line-{{ line.key }}-on)">
+          {% include question_art/{{ line.key }}.liquid %}
+          <h{{ level }} class="q-title">
+            <a class="q-link" href="{{ project.url | relative_url }}">{{ project.question }}</a>
+          </h{{ level }}>
+          <ul class="q-studies">
+            {%- for st in project.studies %}
+              <li><b>{{ st[0] }}:</b> {{ st[1] }}</li>
+            {%- endfor %}
+          </ul>
+          <p class="q-foot">{{ line.name }}, {{ line.count }} papers</p>
+        </div>
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>

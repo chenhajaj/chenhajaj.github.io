@@ -92,9 +92,9 @@
   display: flex;
   gap: var(--s-4);
   align-items: flex-start;
-  // Neutral: the avatar carries the line colour.
-  --card-wash: 3%;
-  @include card(var(--card-pad-sm), var(--ink));
+  // Sky tint: the avatar carries the line colour.
+  --card-wash: 6%;
+  @include card(var(--card-pad-sm), var(--cobalt));
 }
 
 .person-body {
@@ -1021,7 +1021,7 @@
   font-size: var(--fs-xl);
   font-weight: 720;
   line-height: 1.2;
-  color: #fff;
+  color: var(--on-night);
 }
 
 // The course as a path: each topic a stop, the GPU lectures at the end.
@@ -1044,9 +1044,9 @@
   font-family: var(--font-sans);
   font-size: var(--fs-sm);
   font-weight: 600;
-  color: #fff;
-  background: rgb(255 255 255 / 10%);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 18%);
+  color: var(--on-night);
+  background: color-mix(in srgb, var(--paper) 65%, transparent);
+  box-shadow: inset 0 0 0 1px var(--on-night-rule);
   counter-increment: stop;
 }
 
@@ -1068,7 +1068,7 @@
   height: 1px;
   margin-left: 0.35em;
   margin-right: -1.15em;
-  background: rgb(255 255 255 / 35%);
+  background: var(--on-night-rule);
 }
 
 .course-flow li.is-gpu {
