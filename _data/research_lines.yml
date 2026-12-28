@@ -9,47 +9,54 @@
 # tags:    bib `projects` tags that put a paper in this line; keep them the
 #          same as `papers_query` in the project page so counts agree
 # color:   [light theme, dark theme, livelier light shade for chart marks and dots (never text)]
+# block:   [solid colour of the line's question tile and page header, text colour on it]
 
 lines:
   - key: traffic
     name: Encrypted traffic
     project: encrypted_traffic
     tags: [encrypted-traffic, traffic-classification]
-    color: ["#2f5bea", "#7d9bff", "#3568ff"]
+    color: ["#2257e8", "#8fb0ff", "#2257e8"]
+    block: ["#2257e8", "#ffffff"]
 
   - key: medical
     name: Medical data science
     project: icu_nutrition
     tags: [healthcare, covid-19]
-    color: ["#0e9384", "#3fd1bd", "#00a08a"]
+    color: ["#0b7a5b", "#4fd9ae", "#12a37a"]
+    block: ["#12a37a", "#1d1a16"]
 
   - key: similarity
     name: E-commerce and multimodal AI
     project: similarity
     tags: [similarity, consumer-behavior]
-    color: ["#c2307e", "#f37ab8", "#e0338a"]
+    color: ["#bb2b75", "#ff9ecb", "#f0639f"]
+    block: ["#ff9ecb", "#1d1a16"]
 
   - key: adversarial
     name: Adversarial AI
     project: adversarial_ai
     tags: [security, cyber-threat-intelligence]
-    color: ["#d93a2b", "#ff7a66", "#f24835"]
+    color: ["#c2350f", "#ff8a6d", "#ff5a36"]
+    block: ["#ff5a36", "#1d1a16"]
 
   - key: incentives
     name: Incentive design
     project: incentive_design
     tags: [multi-agent-systems, game-theory, crowdsourcing]
-    color: ["#c46a00", "#ffb547", "#e07c00"]
+    color: ["#8a5a00", "#ffc928", "#eaa900"]
+    block: ["#ffc928", "#1d1a16"]
 
   - key: learning
     name: Design education
     project: constructivist_learning
     tags: [education]
-    color: ["#7a45c9", "#b996ff", "#8a4df0"]
+    color: ["#6d3fd6", "#bda2ff", "#7443df"]
+    block: ["#7443df", "#ffffff"]
 
 other:
   name: Other
-  color: ["#6b7385", "#8f98ab", "#75809a"]
+  color: ["#6a645b", "#a8a196", "#8d867b"]
 
 # Not a research line: the lime accent for GPU and NVIDIA items (Teaching
 # page) and the seventh colour in decorative cycles. Speech and audio papers

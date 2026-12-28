@@ -365,7 +365,7 @@
   var labelSize = 12.5;
   function placeLabels() {
     labelSize = narrow ? 11 : 12.5;
-    ctx.font = "650 " + labelSize + "px Archivo, system-ui, sans-serif";
+    ctx.font = "650 " + labelSize + "px Figtree, system-ui, sans-serif";
     var h = labelSize + 6;
     var taken = [];
     var dots = nodes.map(function (n) {
@@ -564,7 +564,7 @@
     }
 
     // Sector names (placed by placeLabels()).
-    ctx.font = "650 " + labelSize + "px Archivo, system-ui, sans-serif";
+    ctx.font = "650 " + labelSize + "px Figtree, system-ui, sans-serif";
     ctx.textBaseline = "middle";
     ctx.textAlign = "left";
     lineOrder.forEach(function (k) {
@@ -582,7 +582,7 @@
 
     // Names appear only for the co-author under the pointer (or keyboard
     // focus), and for matches while searching.
-    ctx.font = "600 12px Archivo, system-ui, sans-serif";
+    ctx.font = "600 12px Figtree, system-ui, sans-serif";
     var labelled = nodes
       .filter(function (n) {
         if (n.me || !lit(n)) return false;

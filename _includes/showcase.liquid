@@ -6,7 +6,7 @@
 {%- endcomment -%}
 <ol class="showcase">
   {%- for p in site.data.research.showcase -%}
-    <li class="showcase-card" style="--c: var(--line-{{ p.line }})">
+    <li class="showcase-card" style="--c: var(--line-{{ p.line }}); --bar: var(--line-{{ p.line }}-block, var(--line-{{ p.line }}))">
       <p class="showcase-meta">
         <span class="num">{{ p.year }}</span> · {{ p.venue_short }}
         {%- comment -%} The spaces keep the parts apart for screen readers and copying; the flex gap sets the visual spacing. {%- endcomment -%}

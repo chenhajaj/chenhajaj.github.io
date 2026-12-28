@@ -5,6 +5,8 @@ description: Machine learning on clinical records, from ICU nutrition and mortal
 img: assets/img/medical_new.png
 importance: 2
 category: work
+question: "What can the first 48 hours in intensive care tell us?"
+answer: "Who is at risk. Nutrition and clinical data from 2,942 patients predict mortality with a C‑index of 0.76."
 outcome: "ICU mortality predicted from the first 48 hours of nutrition and clinical data (C-index 0.76, 2,942 patients; IEEE Access, 2025)"
 featured_label: "Healthcare AI publications"
 featured_url: "/publications/?line=medical"

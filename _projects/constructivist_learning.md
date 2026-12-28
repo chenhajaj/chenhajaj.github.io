@@ -5,6 +5,8 @@ description: Language analysis of design-studio critiques that measures how stud
 img: assets/img/design-new.png
 importance: 3
 category: work
+question: "What makes a good conversation about a design?"
+answer: "New ideas. Critiques held in virtual reality brought up new design concepts at a higher rate than conventional ones."
 outcome: "New design concepts appeared at a higher rate in VR critiques than in conventional ones (CAADRIA 2025)"
 featured_label: "Education publications"
 featured_url: "/publications/?line=learning"

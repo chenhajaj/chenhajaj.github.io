@@ -146,7 +146,7 @@
       });
       paperColor = cs.getPropertyValue("--paper").trim() || paperColor;
       order.forEach(function (k) {
-        var v = cs.getPropertyValue(surface === "night" ? "--line-" + k + "-bright" : "--line-" + k).trim();
+        var v = cs.getPropertyValue("--line-" + k + "-bright").trim();
         colors[k] = v || "#888";
       });
       if (onlyLine) {
@@ -328,7 +328,7 @@
       ctx.fillStyle = rule;
       ctx.fillRect(0, H - labelH + 2, W, 1);
       ctx.fillStyle = label;
-      ctx.font = "500 12px Archivo, system-ui, sans-serif";
+      ctx.font = "500 12px Figtree, system-ui, sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "top";
       var step = colW >= 40 ? 1 : colW >= 22 ? 2 : 3;
@@ -336,7 +336,7 @@
         var isLast = i === years.length - 1;
         if (i % step !== 0 && !isLast) return;
         if (!isLast && step > 1 && years.length - 1 - i < step) return;
-        ctx.font = (i === yearIdx ? "700 " : "500 ") + "12px Archivo, system-ui, sans-serif";
+        ctx.font = (i === yearIdx ? "700 " : "500 ") + "12px Figtree, system-ui, sans-serif";
         ctx.fillText(colW >= 40 ? String(yr) : "’" + String(yr).slice(2), colW * (i + 0.5), H - labelH + 8);
       });
 

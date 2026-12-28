@@ -2,9 +2,11 @@
 layout: project
 title: Adversarial artificial intelligence
 description: Machine learning for security that keeps working when attackers adapt, from malware and intrusion detection to usable CAPTCHAs and coordination under attack.
-img: assets/img/cyber-day.png
+img: assets/img/cyber_new.png
 importance: 1
 category: work
+question: "Can a model spot an attacker who knows how it works?"
+answer: "Yes, if it relies on what an attack cannot change. Conserved features make PDF malware detectors significantly more robust to attacks on real malware."
 outcome: "Conserved features significantly improve the robustness of PDF malware detectors to evasion attacks that work on real malware (USENIX Security 2019)"
 featured_label: "Featured research collection"
 featured_url: "/publications/?line=adversarial"

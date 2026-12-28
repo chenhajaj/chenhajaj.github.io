@@ -2,6 +2,7 @@
   Research line colours from _data/research_lines.yml, as CSS custom properties.
   --line-<key>         theme colour (light value, or dark value in dark theme)
   --line-<key>-bright  livelier shade for chart marks and dots, not for text
+  --line-<key>-block, -on  solid tile colour and the text colour on it, same in both themes
 {%- endcomment -%}
 {%- assign rl = site.data.research_lines -%}
 <style>
@@ -9,6 +10,8 @@
     {%- for l in rl.lines %}
     --line-{{ l.key }}: {{ l.color[0] }};
     --line-{{ l.key }}-bright: {{ l.color[2] }};
+    --line-{{ l.key }}-block: {{ l.block[0] }};
+    --line-{{ l.key }}-on: {{ l.block[1] }};
     {%- endfor %}
     --line-other: {{ rl.other.color[0] }};
     --line-other-bright: {{ rl.other.color[2] }};

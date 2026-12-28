@@ -3,203 +3,71 @@ layout: about
 title: About
 permalink: /
 show_pub_year: true
-scripts: [paper-map]
 description: Chen Hajaj is an Associate Professor at Ariel University and head of the Adaptive AI Lab, which studies machine learning that holds up after deployment, from encrypted traffic and adversarial AI to clinical decision support.
 ---
 
-{%- assign s = site.data.students -%} {%- assign phd_count = s.phd_students | size -%} {%- assign msc_count = s.masters_students | size -%} {%- assign
-ra_count = s.research_assistants | size -%} {%- assign current_students = phd_count | plus: msc_count | plus: ra_count -%} {%- assign
-msc_thesis_alumni = s.masters_alumni | where: 'program', 'thesis' -%} {%- assign msc_project_alumni = s.masters_alumni | where: 'program', 'project'
--%} {%- assign former_ra = s.former_research_assistants | size -%} {%- assign r = site.data.research -%}
-<section class="atlas" aria-labelledby="hero-name">
-  <div class="atlas-aurora" aria-hidden="true"></div>
-  <div class="wrap">
-    <div class="atlas-intro">
-      <div class="atlas-text">
-        <h1 class="hero-name" id="hero-name">Chen Hajaj</h1>
-        <div class="atlas-photo">
-          {% include figure.liquid path="assets/img/me.jpeg" alt="Chen Hajaj" sizes="(max-width: 1023px) 72px, 200px" loading="eager" %}
-        </div>
-        <p class="hero-claim" data-encrypt>Machine learning that holds up when the world shifts.</p>
-        {% include profile_icons.liquid %}
-      </div>
-      <div class="atlas-side">
-        <p class="hero-byline">Associate Professor at Ariel University and head of the Adaptive AI Lab.</p>
-        <ul class="hero-roles" aria-label="Other roles">
-          <li>Head of the Data Science track, Industrial Engineering and Management (BSc and MSc)</li>
-          <li>Chair, Faculty of Engineering Review Board</li>
-          <li>NVIDIA University Ambassador</li>
-        </ul>
-        <div class="actions atlas-actions">
-          <a class="button button-bright" href="#research-lines">Explore the research</a>
-          <a class="button button-ghost" href="{{ '/people/' | relative_url }}#join">Join the lab</a>
-        </div>
-      </div>
+{%- comment -%} Home, "six questions" (December 2026): the lab's question, six tiles, recent papers, news, and an invitation. The paper map lives on
+Publications. {%- endcomment -%} {%- assign s = site.data.students -%} {%- assign r = site.data.research -%} {%- assign words =
+'zero,one,two,three,four,five,six,seven,eight,nine,ten,eleven,twelve' | split: ',' -%} {%- assign phd_n = s.phd_students.size -%} {%- assign msc_n =
+s.masters_students.size -%} {%- if phd_n <= 12 -%}{%- assign phd_w = words[phd_n] -%}{%- else -%}{%- assign phd_w = phd_n -%}{%- endif -%} {%- if msc_n
+<= 12 -%}{%- assign msc_w = words[msc_n] -%}{%- else -%}{%- assign msc_w = msc_n -%}{%- endif -%}
+<section class="q-hero wrap" aria-labelledby="hero-title">
+  <div class="q-hero-text">
+    <h1 id="hero-title">What happens to AI after it leaves the lab?</h1>
+    <p class="q-hero-lead">
+      Networks change, attackers adapt and every hospital is different. I am Chen Hajaj, Associate Professor at Ariel University, and my group builds
+      machine learning that holds up when that happens.
+    </p>
+    <div class="actions">
+      <a class="button" href="#questions">See the six questions</a>
+      <a class="button button-quiet" href="{{ '/people/' | relative_url }}#join">Join the lab</a>
     </div>
-
-    <figure class="atlas-map paper-map-group">
-      <figcaption class="atlas-head atlas-head-stats">
-        <div class="atlas-head-text">
-          <h2>{{ r.refereed }} refereed journal and conference papers since {{ r.first_year }}</h2>
-          <p>
-            {{ r.journals }} journal and {{ r.conferences }} conference papers as solid pills, and {{ r.non_refereed }} workshop papers, abstracts,
-            preprints and other items as hollow pills: {{ r.papers }} in all, coloured by main research line. Hover or tap one to read it.
-          </p>
-        </div>
-        <dl class="atlas-stats">
-          <div>
-            <dt>Citations</dt>
-            <dd class="num" data-count="{{ site.data.scholar.citations | default: 0 }}">
-              {{ site.data.scholar.citations | default: 0 | thousands }}
-            </dd>
-          </div>
-          <div>
-            <dt>h-index</dt>
-            <dd class="num" data-count="{{ site.data.scholar.h_index }}">{{ site.data.scholar.h_index }}</dd>
-          </div>
-          <div>
-            <dt>Co-authors</dt>
-            <dd class="num" data-count="{{ r.collaborators }}">{{ r.collaborators }}</dd>
-          </div>
-          <div>
-            <dt>Students in the lab</dt>
-            <dd class="num" data-count="{{ current_students }}">{{ current_students }}</dd>
-          </div>
-        </dl>
-      </figcaption>
-      <div
-        class="atlas-canvas paper-map"
-        data-mark="bar"
-        id="research-map"
-        data-surface="night"
-        data-animate="load"
-        data-pubs="{{ '/publications/' | relative_url }}"
-        role="img"
-        aria-label="Chart of {{ r.papers }} publications from {{ r.first_year }} to {{ r.last_year }}, {{ r.refereed }} of them refereed journal and conference papers, grouped by year and coloured by research line. Output grew from one paper a year to about a dozen."
-      >
-        <canvas aria-hidden="true"></canvas>
-      </div>
-      <div class="atlas-legend" role="group" aria-label="Highlight a research line">
-        {%- for l in r.lines -%}
-        <button type="button" class="legend-chip" data-line="{{ l.key }}" aria-pressed="false" style="--c: var(--line-{{ l.key }}-bright)">
-          <span class="chip-dot" aria-hidden="true"></span>{{ l.name }} <span class="chip-count">{{ l.count }}</span>
-        </button>
-        {%- endfor -%} {%- if r.other_count > 0 -%}
-        <button type="button" class="legend-chip" data-line="other" aria-pressed="false" style="--c: var(--line-other-bright)">
-          <span class="chip-dot" aria-hidden="true"></span>{{ site.data.research_lines.other.name }}
-          <span class="chip-count">{{ r.other_count }}</span>
-        </button>
-        {%- endif -%}
-      </div>
-      {% include research_data.liquid %}
-    </figure>
+    {% include profile_icons.liquid %}
   </div>
+  <div class="q-hero-photo">{% include figure.liquid path="assets/img/me.jpeg" alt="Chen Hajaj" sizes="300px" loading="eager" %}</div>
 </section>
 
-<section class="venues" aria-labelledby="venues-label">
-  <div class="wrap venues-inner">
-    <h2 class="venues-label" id="venues-label">Published in</h2>
-    <div class="marquee">
-      <div class="marquee-track">
-        <ul class="marquee-list" aria-labelledby="venues-label">
-          {%- for v in site.data.venues %}
-          <li><a href="{{ '/publications/' | relative_url }}?q={{ v.q | url_encode }}">{{ v.name }}</a></li>
-          {%- endfor %}
-        </ul>
-      </div>
-    </div>
-    <button type="button" class="marquee-pause" aria-pressed="false" aria-label="Pause the venue list">
-      <svg class="icon-pause" viewBox="0 0 16 16" aria-hidden="true">
-        <rect x="3" y="2" width="3.5" height="12" rx="1"></rect>
-        <rect x="9.5" y="2" width="3.5" height="12" rx="1"></rect>
-      </svg>
-      <svg class="icon-play" viewBox="0 0 16 16" aria-hidden="true">
-        <path d="M4 2.5v11a.8.8 0 0 0 1.2.7l9-5.5a.8.8 0 0 0 0-1.4l-9-5.5A.8.8 0 0 0 4 2.5z"></path>
-      </svg>
-    </button>
-  </div>
-</section>
+<section id="questions" aria-label="Six research questions">{% include question_tiles.liquid level=2 %}</section>
 
 <div class="wrap">
-  {%- comment -%} Research first: the hero's map and legend introduce the six lines, and the cards right under it say what each one is. Then the lab's
-  own recent papers (with their explainers), a short news list and the lab. Funding, partners and the career timeline live on the CV page; all
-  explainers on /insights/. Each paper shows up once on this page (the map aside). {%- endcomment %} {%- comment -%} On wide screens site.js
-  turns this block into a sideways reel (.is-reel, _sass/signal/_reel.scss): the section pins and scrolling slides the six lines past. Everywhere else
-  it is the plain grid of cards. {%- endcomment %}
-  <div class="reel" id="research-lines" data-reel>
-    <section class="band band-wide" aria-labelledby="research">
-      <div class="band-head">
-        <div class="band-intro">
-          <h2 id="research">Research</h2>
-          <p>
-            The lab studies what happens to models after deployment: encrypted traffic that shifts with every app update, attackers who adapt to the
-            defence, and clinical data that looks different in every hospital. Each line has its own page with the papers behind it.
-          </p>
-        </div>
-      </div>
-      <div class="band-body">{% include line_cards.liquid outcome=true sizes="(max-width: 640px) 88px, (max-width: 999px) 46vw, 600px" %}</div>
-    </section>
-  </div>
-
-  <section class="band band-wide" aria-labelledby="ours">
-    <div class="band-head">
-      <div class="band-intro">
-        <h2 id="ours">From our lab</h2>
-        <p>
-          Recent papers led by Chen or a lab student, most with a
-          <a href="{{ '/insights/' | relative_url }}">plain-language explainer</a>.
-        </p>
-      </div>
-      <p><a href="{{ '/publications/' | relative_url }}">All publications</a></p>
+  <section class="q-section" aria-labelledby="ours">
+    <div class="q-section-head">
+      <h2 id="ours">Recent papers from the lab</h2>
+      <p>
+        <a href="{{ '/publications/' | relative_url }}">All {{ r.refereed }} refereed papers</a>, cited {{ site.data.scholar.citations | thousands }}
+        times (h‑index {{ site.data.scholar.h_index }}).
+      </p>
     </div>
-    <div class="band-body">{% include showcase.liquid %}</div>
+    {% include showcase.liquid %}
   </section>
 
-  {%- comment -%} The newest news that "From our lab" does not already show: an item naming a paper on one of those cards is skipped, so nothing appears
-  twice. {%- endcomment %}
-  <section class="band" aria-labelledby="now">
-    <div class="band-head">
+  <div class="q-pair">
+    <section aria-labelledby="now">
       <h2 id="now">Lab news</h2>
-      <p><a href="{{ '/news/' | relative_url }}">All news</a></p>
-    </div>
-    <div class="band-body">
-      <ol class="news-list">
+      {%- comment -%} The newest news that the papers above do not already show, so nothing appears twice. {%- endcomment %}
+      <ol class="q-news">
         {%- assign home_news = site.news | sort: 'date' | reverse -%} {%- assign news_left = 3 -%} {%- for item in home_news -%} {%- if news_left ==
         0 -%}{%- break -%}{%- endif -%} {%- assign shown_above = false -%} {%- assign item_text = item.content | downcase -%} {%- for p in r.showcase
         -%} {%- assign paper_title = p.title | downcase -%} {%- if item_text contains paper_title -%}{%- assign shown_above = true -%}{%- endif -%}
-        {%- endfor -%} {%- if shown_above -%}{%- continue -%}{%- endif -%} {% include news_card.liquid item=item %} {%- assign news_left = news_left |
+        {%- endfor -%} {%- if shown_above -%}{%- continue -%}{%- endif -%} 
+        <li>
+          <b>{{ item.date | date: '%B %Y' }}.</b> {{ item.content | markdownify | remove: '<p>' | remove: '</p>' | strip_emoji | strip }}
+        </li>
+         {%- assign news_left = news_left |
         minus: 1 -%} {%- endfor -%}
       </ol>
-    </div>
-  </section>
-
-  <section class="band" aria-labelledby="lab">
-    <div class="band-head">
-      <h2 id="lab">The lab</h2>
-      <p><a href="{{ '/people/' | relative_url }}">Students and alumni</a></p>
-    </div>
-    <div class="band-body">
-      <p class="lead">
-        {{ phd_count }} PhD and {{ msc_count }} MSc students work in the lab today{% if ra_count > 0 %}, with {{ ra_count }} research {% if ra_count
-        == 1 %}assistant{% else %}assistants{% endif %}{% endif %}. Alumni so far: {{ s.phd_alumni.size }} PhD and {{ msc_thesis_alumni.size }} MSc
-        thesis graduates, {{ msc_project_alumni.size }} MSc final projects and {{ former_ra }} research assistants.
+      <p><a href="{{ '/news/' | relative_url }}">All news</a></p>
+    </section>
+    <section aria-labelledby="join">
+      <h2 id="join">Have a seventh question?</h2>
+      <p>
+        {{ phd_w | capitalize }} PhD and {{ msc_w }} MSc students work in the lab today. If you want to join them, pick one of the questions above or
+        bring your own, and write to me.
       </p>
-      {% include lab_faces.liquid %}
-      <div class="join-card" id="join">
-        <h3 class="visually-hidden">Join the lab</h3>
-        <p class="prose-block">
-          We are looking for PhD and MSc students who want to build models that survive contact with
-          <span class="flip" data-flip="adversaries|encrypted networks|hospital wards|the real world"
-            >the real world<span class="flip-end">.</span></span
-          >
-        </p>
-        <p class="prose-block join-topics-lead">Topics open now:</p>
-        <div class="topics-wrap">{% include open_topics.liquid %}</div>
-        <p class="prose-block join-note">Supervision and funding depend on the project, so write first and we will talk it through.</p>
-        <div class="actions">
-          <a class="button" href="mailto:chenha@g.ariel.ac.il?subject=Prospective%20Student">Propose your own topic</a>
-        </div>
+      <div class="actions">
+        <a class="button button-hot" href="mailto:chenha@g.ariel.ac.il?subject=Prospective%20Student">chenha@g.ariel.ac.il</a>
+        <a class="button button-quiet" href="{{ '/projects/' | relative_url }}#topics">Topics open now</a>
       </div>
-    </div>
-  </section>
+    </section>
+  </div>
 </div>

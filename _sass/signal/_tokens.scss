@@ -3,34 +3,30 @@
 // See DESIGN.md at the repository root for the reasoning behind each value.
 // =============================================================================
 
-// Colour: white paper, deep ink, one cobalt accent, sky and sunlight. Kept in a mixin so print
+// Colour: white page, warm black ink, and six solid colours, one per research line.
 // can restore it (see the end of this file).
 @mixin light-tokens {
   --paper: #ffffff;
-  --paper-2: #f0f6ff;
-  --ink: #16213f;
-  --ink-2: #42506d;
-  --ink-3: #596681;
-  --rule: #dce5f2;
-  --rule-strong: #b3c1d8;
-  --cobalt: #2350e8;
-  --cobalt-ink: #1a3cb8;
-  --cobalt-wash: #e4edff;
-  --focus: #2350e8;
-  --selection: #ffe39a;
-  // The wide bands (home hero, co-author network, research pages, course
-  // spotlight). They keep their "night" names; by day they are a clear sky.
-  --night: #e8f3ff;
-  --night-2: #d6e9ff;
-  --on-night: #16214f;
-  --on-night-2: #414e7a;
-  --on-night-rule: rgba(22, 33, 79, 0.2);
+  --paper-2: #f4f4f1;
+  --ink: #1d1a16;
+  --ink-2: #47423b;
+  --ink-3: #635d54;
+  --rule: #dedbd4;
+  --rule-strong: #aaa499;
+  // Blue is for charts and focus. Links and buttons are ink (_questions.scss).
+  --cobalt: #2257e8;
+  --cobalt-ink: #1a43b5;
+  --cobalt-wash: #e9efff;
+  --link-hover: #c2350f;
+  --focus: #2257e8;
+  --selection: #ffe08a;
+  // Wide bands (co-author network, course spotlight).
+  --night: #f4f4f1;
+  --night-2: #e8e7e2;
+  --on-night: #1d1a16;
+  --on-night-2: #47423b;
+  --on-night-rule: rgba(29, 26, 22, 0.24);
   --night-edge: transparent;
-  // Soft lights in the hero.
-  --glow-1: #ffd24d;
-  --glow-2: #ffc2ab;
-  --glow-3: #9ff0dc;
-  --glow-4: #9fcfff;
   color-scheme: light;
 }
 
@@ -38,8 +34,8 @@
   @include light-tokens;
 
   // Type
-  --font-sans: "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: "Source Serif 4", "Source Serif Pro", Georgia, "Times New Roman", serif;
+  --font-sans: "Figtree", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: var(--font-sans); // one family since December 2026
 
   // Scale: minor third with a display jump; rem based (16px root)
   --fs-xs: 0.8125rem; // 13
@@ -68,8 +64,8 @@
   --measure: 66ch;
   --wrap: 1180px;
   --gutter: clamp(1rem, 4vw, 2.5rem);
-  --radius: 6px; // controls
-  --radius-lg: 14px; // cards and the portrait
+  --radius: 4px; // controls
+  --radius-lg: 4px; // cards and the portrait
   --header-h: 4rem;
   --tap: 2.75rem; // 44px: smallest target for a finger
   // Motion curves (Emil Kowalski's design-engineering defaults)
@@ -81,30 +77,25 @@
 // sets data-theme="light" for everyone else (default.liquid); the media query
 // is for browsers without JavaScript.
 @mixin dark-tokens {
-  --paper: #0d1322;
-  --paper-2: #161e30;
-  --ink: #e8ebf1;
-  --ink-2: #b3bbca;
-  --ink-3: #98a1b3;
-  --rule: #263049;
-  --rule-strong: #3a4664;
-  --cobalt: #9aacff;
-  --cobalt-ink: #c3cdff;
-  --cobalt-wash: #1b2547;
-  --focus: #9aacff;
-  --selection: #2c3a72;
-  // Night bands: a step lighter than in light mode so they separate from the
-  // dark page, plus a thin edge line (--night-edge) where they meet it.
-  --night: #14215f;
-  --night-2: #1e2d7d;
-  --night-edge: rgba(154, 172, 255, 0.32);
-  --on-night: #f3f5ff;
-  --on-night-2: #c3cbef;
-  --on-night-rule: rgba(214, 222, 255, 0.18);
-  --glow-1: #5a6fd0;
-  --glow-2: #6b4c9c;
-  --glow-3: #2c7f86;
-  --glow-4: #3f5fc4;
+  --paper: #191714;
+  --paper-2: #26231f;
+  --ink: #f4f1ec;
+  --ink-2: #cfc9bf;
+  --ink-3: #aaa397;
+  --rule: #3a362f;
+  --rule-strong: #5f594f;
+  --cobalt: #8fb0ff;
+  --cobalt-ink: #bcd0ff;
+  --cobalt-wash: #27304a;
+  --link-hover: #ff8a6d;
+  --focus: #8fb0ff;
+  --selection: #6b5310;
+  --night: #26231f;
+  --night-2: #332f29;
+  --night-edge: transparent;
+  --on-night: #f4f1ec;
+  --on-night-2: #cfc9bf;
+  --on-night-rule: rgba(244, 241, 236, 0.24);
   color-scheme: dark;
 }
 

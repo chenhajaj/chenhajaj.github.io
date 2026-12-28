@@ -2,9 +2,11 @@
 layout: project
 title: Incentive design
 description: Mechanism design and game theory for platforms, crowdsourcing, teams and kidney exchange, so that acting in one's own interest also serves the group.
-img: assets/img/incentive-day.png
+img: assets/img/incentive-new.png
 importance: 2
 category: work
+question: "Can rules make selfish choices good for everyone?"
+answer: "They can in kidney exchange. Our mechanism is strategy-proof and efficient, tested on data covering 59% of US transplant centres."
 outcome: "A strategy-proof, efficient kidney exchange mechanism, tested on data covering 59% of US transplant centres (AAAI 2015)"
 featured_label: "Mechanism design publications"
 featured_url: "/publications/?line=incentives"

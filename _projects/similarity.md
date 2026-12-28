@@ -2,9 +2,11 @@
 layout: project
 title: E-commerce and multimodal AI
 description: Multimodal AI that combines images, text and purchase data to judge how alike products and places are, and studies of how people shop online across devices.
-img: assets/img/tourism-day.png
+img: assets/img/tourism-new.png
 importance: 3
 category: work
+question: "How do you recommend something nobody has clicked?"
+answer: "Look at it and read about it. Combining images and text gives a 7% relative gain in cold-start hit rate on H&M data."
 outcome: "Multimodal product embeddings give a 7% relative gain in cold-start hit rate on H&M data (ICIS 2024)"
 featured_label: "Multimodal research"
 featured_url: "/publications/?line=similarity"
